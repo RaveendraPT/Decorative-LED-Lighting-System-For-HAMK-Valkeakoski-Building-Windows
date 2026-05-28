@@ -1,0 +1,3474 @@
+[
+    {
+        "id": "mq0001",
+        "type": "tab",
+        "label": "MQTT Server",
+        "disabled": false
+    },
+    {
+        "id": "mq0002",
+        "type": "tab",
+        "label": "Dashboard",
+        "disabled": false
+    },
+    {
+        "id": "mq0003",
+        "type": "tab",
+        "label": "Scheduler",
+        "disabled": false
+    },
+    {
+        "id": "mq0004",
+        "type": "tab",
+        "label": "Startup",
+        "disabled": false
+    },
+    {
+        "id": "mx0301",
+        "type": "tab",
+        "label": "Matrix Display",
+        "disabled": false
+    },
+    {
+        "id": "mq0005",
+        "type": "mqtt-broker",
+        "name": "Mosquitto (localhost)",
+        "broker": "localhost",
+        "port": "1883",
+        "clientid": "nodered-smartwindow",
+        "autoConnect": true,
+        "usetls": false,
+        "protocolVersion": "4",
+        "keepalive": "15",
+        "cleansession": true,
+        "birthTopic": "hamk/system/online",
+        "birthQos": "1",
+        "birthRetain": true,
+        "birthPayload": "{\"status\":\"online\",\"node\":\"nodered\"}",
+        "willTopic": "hamk/system/offline",
+        "willQos": "1",
+        "willRetain": true,
+        "willPayload": "{\"status\":\"offline\",\"node\":\"nodered\"}"
+    },
+    {
+        "id": "mq0006",
+        "type": "ui-base",
+        "name": "Smart Window UI",
+        "path": "/dashboard",
+        "includeClientData": true,
+        "acceptsClientConfig": [
+            "ui-notification",
+            "ui-control"
+        ],
+        "showPathInSidebar": false,
+        "navigationStyle": "default"
+    },
+    {
+        "id": "mq0007",
+        "type": "ui-theme",
+        "name": "Dark Teal Theme",
+        "colors": {
+            "surface": "#1e1e1e",
+            "primary": "#097479",
+            "bgPage": "#111111",
+            "groupBg": "#1e1e1e",
+            "groupOutline": "#555555"
+        },
+        "sizes": {
+            "density": "default",
+            "pagePadding": "12px",
+            "groupGap": "12px",
+            "groupBorderRadius": "4px",
+            "widgetGap": "6px"
+        }
+    },
+    {
+        "id": "mq0008",
+        "type": "ui-page",
+        "name": "Lighting Control",
+        "ui": "mq0006",
+        "path": "/control",
+        "icon": "lightbulb",
+        "layout": "flex",
+        "theme": "mq0007",
+        "order": 1,
+        "className": "",
+        "visible": true,
+        "disabled": false
+    },
+    {
+        "id": "mq0009",
+        "type": "ui-page",
+        "name": "Windows",
+        "ui": "mq0006",
+        "path": "/windows",
+        "icon": "grid_on",
+        "layout": "flex",
+        "theme": "mq0007",
+        "order": 2,
+        "className": "",
+        "visible": true,
+        "disabled": false
+    },
+    {
+        "id": "mq0010",
+        "type": "ui-page",
+        "name": "Temperature",
+        "ui": "mq0006",
+        "path": "/temperature",
+        "icon": "thermostat",
+        "layout": "flex",
+        "theme": "mq0007",
+        "order": 3,
+        "className": "",
+        "visible": true,
+        "disabled": false
+    },
+    {
+        "id": "mq0011",
+        "type": "ui-page",
+        "name": "Automation",
+        "ui": "mq0006",
+        "path": "/automation",
+        "icon": "schedule",
+        "layout": "flex",
+        "theme": "mq0007",
+        "order": 4,
+        "className": "",
+        "visible": true,
+        "disabled": false
+    },
+    {
+        "id": "mq0012",
+        "type": "ui-group",
+        "name": "All Windows",
+        "page": "mq0008",
+        "width": "12",
+        "height": "1",
+        "order": 1,
+        "className": "",
+        "visible": true
+    },
+    {
+        "id": "mq0013",
+        "type": "ui-group",
+        "name": "Lighting Patterns",
+        "page": "mq0008",
+        "width": "8",
+        "height": "1",
+        "order": 2,
+        "className": "",
+        "visible": true
+    },
+    {
+        "id": "mq0014",
+        "type": "ui-group",
+        "name": "Brightness & Effects",
+        "page": "mq0008",
+        "width": "4",
+        "height": "1",
+        "order": 3,
+        "className": "",
+        "visible": true
+    },
+    {
+        "id": "mq0015",
+        "type": "ui-group",
+        "name": "Window Control",
+        "page": "mq0009",
+        "width": "6",
+        "height": "1",
+        "order": 1,
+        "className": "",
+        "visible": true
+    },
+    {
+        "id": "mq0016",
+        "type": "ui-group",
+        "name": "Temperature",
+        "page": "mq0010",
+        "width": "3",
+        "height": "1",
+        "order": 1,
+        "className": "",
+        "visible": true
+    },
+    {
+        "id": "mq0017",
+        "type": "ui-group",
+        "name": "History",
+        "page": "mq0010",
+        "width": "6",
+        "height": "1",
+        "order": 2,
+        "className": "",
+        "visible": true
+    },
+    {
+        "id": "mq0018",
+        "type": "ui-group",
+        "name": "Scheduled Effects",
+        "page": "mq0011",
+        "width": "6",
+        "height": "1",
+        "order": 1,
+        "className": "",
+        "visible": true
+    },
+    {
+        "id": "wf0501",
+        "type": "ui-page",
+        "name": "Settings",
+        "ui": "mq0006",
+        "path": "/settings",
+        "icon": "settings",
+        "layout": "flex",
+        "theme": "mq0007",
+        "order": 6,
+        "className": "",
+        "visible": true,
+        "disabled": false
+    },
+    {
+        "id": "wf0502",
+        "type": "ui-group",
+        "name": "WiFi Credentials (OTA Update)",
+        "page": "wf0501",
+        "width": "6",
+        "height": "1",
+        "order": 1,
+        "className": "",
+        "visible": true
+    },
+    {
+        "id": "wf0503",
+        "type": "ui-group",
+        "name": "Network Information",
+        "page": "wf0501",
+        "width": "6",
+        "height": "1",
+        "order": 2,
+        "className": "",
+        "visible": true
+    },
+    {
+        "id": "tx0601",
+        "type": "ui-page",
+        "name": "Text Display",
+        "ui": "mq0006",
+        "path": "/textdisplay",
+        "icon": "text_fields",
+        "layout": "flex",
+        "theme": "mq0007",
+        "order": 5,
+        "className": "",
+        "visible": true,
+        "disabled": false
+    },
+    {
+        "id": "tx0602",
+        "type": "ui-group",
+        "name": "Scrolling Text Control",
+        "page": "tx0601",
+        "width": "12",
+        "height": "1",
+        "order": 1,
+        "className": "",
+        "visible": true
+    },
+    {
+        "id": "bx0951",
+        "type": "ui-group",
+        "name": "Box Status",
+        "page": "mq0009",
+        "width": "12",
+        "height": "1",
+        "order": 2,
+        "className": "",
+        "visible": true
+    },
+    {
+        "id": "fx1101",
+        "type": "ui-group",
+        "name": "Current Schedule",
+        "page": "mq0011",
+        "width": "12",
+        "height": "1",
+        "order": 2,
+        "className": "",
+        "visible": true
+    },
+    {
+        "id": "mq0019",
+        "type": "mqtt in",
+        "z": "mq0001",
+        "name": "hamk/window/+/status",
+        "topic": "hamk/window/+/status",
+        "qos": "1",
+        "datatype": "json",
+        "broker": "mq0005",
+        "nl": false,
+        "rap": true,
+        "rh": "0",
+        "inputs": 0,
+        "x": 140,
+        "y": 80,
+        "wires": [
+            [
+                "mq0020"
+            ]
+        ]
+    },
+    {
+        "id": "mq0020",
+        "type": "function",
+        "z": "mq0001",
+        "name": "Handle status",
+        "func": "var d=msg.payload, id=String(d.id||\"?\");\nif(id===\"?\") return null;\nvar b=global.get(\"boxes\")||{};\nb[id]={id:id,ip:d.ip||\"\",last_seen:Date.now(),online:true,\n       pattern:d.pattern||0,brightness:d.brightness||160,\n       temp:parseFloat(d.temp)||20,rssi:d.rssi||0};\nglobal.set(\"boxes\",b);\nvar hist=global.get(\"tempHist\")||{};\nif(!hist[id])hist[id]=[];\nhist[id].push({t:Date.now(),v:parseFloat(d.temp)||20});\nif(hist[id].length>60)hist[id].shift();\nglobal.set(\"tempHist\",hist);\nmsg.topic = \"Box \" + id;\nmsg.payload = parseFloat(d.temp)||20;\nreturn msg;",
+        "outputs": 1,
+        "noerr": 0,
+        "x": 380,
+        "y": 80,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "mq0022",
+        "type": "mqtt in",
+        "z": "mq0001",
+        "name": "hamk/window/+/lwt",
+        "topic": "hamk/window/+/lwt",
+        "qos": "1",
+        "datatype": "json",
+        "broker": "mq0005",
+        "nl": false,
+        "rap": true,
+        "rh": "0",
+        "inputs": 0,
+        "x": 130,
+        "y": 140,
+        "wires": [
+            [
+                "mq0023"
+            ]
+        ]
+    },
+    {
+        "id": "mq0023",
+        "type": "function",
+        "z": "mq0001",
+        "name": "LWT offline",
+        "func": "\nvar d=msg.payload||{},id=String(d.id||'?');\nif(id==='?') return null;\nvar b=global.get('boxes')||{};\nif(b[id]){b[id].online=false;global.set('boxes',b);}\nnode.status({fill:'red',shape:'ring',text:'Box '+id+' offline'});\nreturn null;\n",
+        "outputs": 1,
+        "noerr": 0,
+        "x": 390,
+        "y": 140,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "mq0024",
+        "type": "inject",
+        "z": "mq0001",
+        "name": "Online check 5s",
+        "repeat": "5",
+        "once": true,
+        "onceDelay": "0.1",
+        "x": 130,
+        "y": 220,
+        "wires": [
+            [
+                "mq0025"
+            ]
+        ]
+    },
+    {
+        "id": "mq0025",
+        "type": "function",
+        "z": "mq0001",
+        "name": "Online checker",
+        "func": "\nvar b=global.get('boxes')||{},now=Date.now();\nObject.keys(b).forEach(function(id){b[id].online=(now-(b[id].last_seen||0))<30000;});\nglobal.set('boxes',b);\nvar on=Object.values(b).filter(function(x){return x.online;}).length;\nvar total=Object.keys(b).length;\nvar temps=Object.values(b).filter(function(x){return x.online&&x.temp;}).map(function(x){return x.temp;});\nvar avg=temps.length?(temps.reduce(function(a,x){return a+x;},0)/temps.length).toFixed(1):'--';\nmsg.payload=on+'/'+total+' online  avg '+avg+'°C';\nnode.status({fill:on>0?'green':'red',shape:'dot',text:msg.payload});\nreturn msg;\n",
+        "outputs": 1,
+        "noerr": 0,
+        "x": 400,
+        "y": 220,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "wf0521",
+        "type": "mqtt in",
+        "z": "mq0001",
+        "name": "WiFi broadcast",
+        "topic": "hamk/window/all/wifi",
+        "qos": "1",
+        "datatype": "json",
+        "broker": "mq0005",
+        "nl": false,
+        "rap": false,
+        "rh": "0",
+        "inputs": 0,
+        "x": 120,
+        "y": 300,
+        "wires": [
+            [
+                "wf0522"
+            ]
+        ]
+    },
+    {
+        "id": "wf0522",
+        "type": "function",
+        "z": "mq0001",
+        "name": "Fan out WiFi to all boxes",
+        "func": "\n// Re-publish to each individual box WiFi topic\nvar payload = JSON.stringify(msg.payload);\nvar msgs = [];\nfor (var i = 1; i <= 18; i++) {\n    msgs.push({\n        topic:   'hamk/window/' + i + '/wifi',\n        payload:  payload,\n        qos:     1,\n        retain:  false\n    });\n}\nnode.status({fill:'yellow',shape:'dot',text:'WiFi push to 18 boxes'});\nreturn [msgs];\n",
+        "outputs": 1,
+        "noerr": 0,
+        "x": 370,
+        "y": 300,
+        "wires": [
+            [
+                "wf0523"
+            ]
+        ]
+    },
+    {
+        "id": "wf0523",
+        "type": "mqtt out",
+        "z": "mq0001",
+        "name": "WiFi fan-out",
+        "topic": "",
+        "qos": "1",
+        "retain": false,
+        "broker": "mq0005",
+        "x": 630,
+        "y": 300,
+        "wires": []
+    },
+    {
+        "id": "mq0021",
+        "type": "ui-chart",
+        "z": "mq0002",
+        "group": "mq0017",
+        "name": "Temperature History",
+        "label": "Temperature History",
+        "order": 1,
+        "chartType": "line",
+        "category": "topic",
+        "categoryType": "msg",
+        "xAxisType": "time",
+        "xAxisFormat": "",
+        "xAxisFormatType": "auto",
+        "ymin": "10",
+        "ymax": "40",
+        "removeOlder": "10",
+        "removeOlderUnit": "60",
+        "removeOlderPoints": "60",
+        "colors": [
+            "#1f77b4",
+            "#ff7f0e",
+            "#2ca02c",
+            "#d62728",
+            "#9467bd",
+            "#8c564b",
+            "#e377c2",
+            "#7f7f7f",
+            "#bcbd22",
+            "#17becf"
+        ],
+        "width": "12",
+        "height": "8",
+        "x": 880,
+        "y": 520,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "mq0026",
+        "type": "inject",
+        "z": "mq0002",
+        "name": "Status 5s",
+        "repeat": "5",
+        "once": true,
+        "onceDelay": "0.1",
+        "x": 110,
+        "y": 40,
+        "wires": [
+            [
+                "mq0027"
+            ]
+        ]
+    },
+    {
+        "id": "mq0027",
+        "type": "function",
+        "z": "mq0002",
+        "name": "Status text",
+        "func": "\nvar b=global.get('boxes')||{},now=Date.now();\nObject.keys(b).forEach(function(id){b[id].online=(now-(b[id].last_seen||0))<30000;});\nglobal.set('boxes',b);\nvar on=Object.values(b).filter(function(x){return x.online;}).length;\nvar total=Object.keys(b).length;\nvar temps=Object.values(b).filter(function(x){return x.online&&x.temp;}).map(function(x){return x.temp;});\nvar avg=temps.length?(temps.reduce(function(a,x){return a+x;},0)/temps.length).toFixed(1):'--';\nmsg.payload=on+'/'+total+' online  avg '+avg+'°C';\nnode.status({fill:on>0?'green':'red',shape:'dot',text:msg.payload});\nreturn msg;\n",
+        "outputs": 1,
+        "noerr": 0,
+        "x": 370,
+        "y": 40,
+        "wires": [
+            [
+                "mq0028"
+            ]
+        ]
+    },
+    {
+        "id": "mq0028",
+        "type": "ui-text",
+        "z": "mq0002",
+        "group": "mq0012",
+        "order": 3,
+        "width": "6",
+        "height": "1",
+        "name": "System Status",
+        "label": "System Status",
+        "format": "{{msg.payload}}",
+        "layout": "row-left",
+        "style": false,
+        "font": "",
+        "fontSize": "16",
+        "color": "",
+        "className": "",
+        "x": 640,
+        "y": 40,
+        "wires": []
+    },
+    {
+        "id": "mq0029",
+        "type": "ui-slider",
+        "z": "mq0002",
+        "group": "mq0012",
+        "name": "Global Brightness",
+        "label": "Global Brightness",
+        "order": 2,
+        "width": "6",
+        "height": "1",
+        "outs": "all",
+        "topic": "",
+        "topicType": "str",
+        "min": "0",
+        "max": "160",
+        "step": "5",
+        "x": 110,
+        "y": 100,
+        "wires": [
+            [
+                "mq0030"
+            ]
+        ]
+    },
+    {
+        "id": "mq0030",
+        "type": "function",
+        "z": "mq0002",
+        "name": "Set brightness",
+        "func": "\nvar g=global.get('gState')||{};\ng.brightness=parseInt(msg.payload);\nglobal.set('gState',g);\nmsg.payload=JSON.stringify({transition_ms:600,pattern:g.pattern,\n    brightness:g.brightness,auto_mode:g.auto_mode,mode:g.mode||'pattern'});\nmsg.retain=true;\nreturn msg;\n",
+        "outputs": 1,
+        "noerr": 0,
+        "x": 380,
+        "y": 100,
+        "wires": [
+            [
+                "mq0031"
+            ]
+        ]
+    },
+    {
+        "id": "mq0031",
+        "type": "mqtt out",
+        "z": "mq0002",
+        "name": "hamk/window/all/command",
+        "topic": "hamk/window/all/command",
+        "qos": "1",
+        "retain": true,
+        "broker": "mq0005",
+        "x": 680,
+        "y": 100,
+        "wires": []
+    },
+    {
+        "id": "mq0032",
+        "type": "ui-switch",
+        "z": "mq0002",
+        "name": "Auto Schedule Mode",
+        "label": "Auto Schedule Mode",
+        "group": "mq0012",
+        "order": 1,
+        "width": "6",
+        "height": "1",
+        "topic": "",
+        "topicType": "str",
+        "onvalue": "true",
+        "onvalueType": "str",
+        "offvalue": "false",
+        "offvalueType": "str",
+        "x": 120,
+        "y": 160,
+        "wires": [
+            [
+                "mq0033"
+            ]
+        ]
+    },
+    {
+        "id": "mq0033",
+        "type": "function",
+        "z": "mq0002",
+        "name": "Set auto",
+        "func": "\nvar g=global.get('gState')||{};\ng.auto_mode=(msg.payload==='true'||msg.payload===true);\nglobal.set('gState',g);\nmsg.payload=JSON.stringify({transition_ms:0,pattern:g.pattern,\n    brightness:g.brightness,auto_mode:g.auto_mode,mode:'pattern'});\nmsg.retain=true;\nreturn msg;\n",
+        "outputs": 1,
+        "noerr": 0,
+        "x": 360,
+        "y": 160,
+        "wires": [
+            [
+                "mq0034"
+            ]
+        ]
+    },
+    {
+        "id": "mq0034",
+        "type": "mqtt out",
+        "z": "mq0002",
+        "name": "hamk/window/all/command",
+        "topic": "hamk/window/all/command",
+        "qos": "1",
+        "retain": true,
+        "broker": "mq0005",
+        "x": 680,
+        "y": 160,
+        "wires": []
+    },
+    {
+        "id": "mq0035",
+        "type": "ui-button",
+        "z": "mq0002",
+        "group": "mq0014",
+        "name": "ALL OFF",
+        "label": "ALL OFF",
+        "order": 2,
+        "width": "3",
+        "height": "2",
+        "tooltip": "",
+        "color": "#B71C1C",
+        "bgcolor": "",
+        "className": "",
+        "icon": "",
+        "iconPosition": "left",
+        "payload": "off",
+        "payloadType": "str",
+        "topic": "",
+        "topicType": "str",
+        "x": 80,
+        "y": 640,
+        "wires": [
+            [
+                "mq0036"
+            ]
+        ]
+    },
+    {
+        "id": "mq0036",
+        "type": "function",
+        "z": "mq0002",
+        "name": "All off",
+        "func": "var g=global.get('gState')||{};\ng.pattern=0; g.brightness=0; g.auto_mode=false;\nglobal.set('gState',g);\nmsg.topic = 'hamk/window/all/command';\nmsg.payload = JSON.stringify({transition_ms:600,pattern:0,brightness:0,auto_mode:false,mode:'pattern'});\nmsg.retain = true;\nreturn msg;",
+        "outputs": 1,
+        "noerr": 0,
+        "x": 370,
+        "y": 640,
+        "wires": [
+            [
+                "mq0037"
+            ]
+        ]
+    },
+    {
+        "id": "mq0037",
+        "type": "mqtt out",
+        "z": "mq0002",
+        "name": "hamk/window/all/command",
+        "topic": "",
+        "qos": "1",
+        "retain": true,
+        "broker": "mq0005",
+        "x": 680,
+        "y": 640,
+        "wires": []
+    },
+    {
+        "id": "mq0038",
+        "type": "ui-button",
+        "z": "mq0002",
+        "group": "mq0014",
+        "name": "ALL WHITE",
+        "label": "ALL WHITE",
+        "order": 1,
+        "width": "3",
+        "height": "2",
+        "tooltip": "",
+        "color": "#757575",
+        "bgcolor": "",
+        "className": "",
+        "icon": "",
+        "iconPosition": "left",
+        "payload": "white",
+        "payloadType": "str",
+        "topic": "",
+        "topicType": "str",
+        "x": 90,
+        "y": 580,
+        "wires": [
+            [
+                "mq0039"
+            ]
+        ]
+    },
+    {
+        "id": "mq0039",
+        "type": "function",
+        "z": "mq0002",
+        "name": "All white",
+        "func": "msg.topic = 'hamk/window/all/command';\nmsg.payload = JSON.stringify({\n    transition_ms: 600,\n    pattern: 0,\n    brightness: 255,\n    auto_mode: false,\n    mode: 'pattern'\n});\nmsg.retain = true;\nreturn msg;",
+        "outputs": 1,
+        "noerr": 0,
+        "x": 380,
+        "y": 580,
+        "wires": [
+            [
+                "mq0040"
+            ]
+        ]
+    },
+    {
+        "id": "mq0040",
+        "type": "mqtt out",
+        "z": "mq0002",
+        "name": "hamk/window/all/command",
+        "topic": "",
+        "qos": "1",
+        "retain": true,
+        "broker": "mq0005",
+        "x": 680,
+        "y": 580,
+        "wires": []
+    },
+    {
+        "id": "mq0041",
+        "type": "ui-button",
+        "z": "mq0002",
+        "group": "mq0013",
+        "name": "0: Solid White",
+        "label": "0: Solid White",
+        "order": 21,
+        "width": "3",
+        "height": "2",
+        "emulateClick": false,
+        "tooltip": "",
+        "color": "#607D8B",
+        "bgcolor": "",
+        "className": "",
+        "icon": "",
+        "iconPosition": "left",
+        "payload": "0",
+        "payloadType": "str",
+        "topic": "",
+        "topicType": "str",
+        "buttonColor": "",
+        "textColor": "",
+        "iconColor": "",
+        "enableClick": true,
+        "enablePointerdown": false,
+        "pointerdownPayload": "",
+        "pointerdownPayloadType": "str",
+        "enablePointerup": false,
+        "pointerupPayload": "",
+        "pointerupPayloadType": "str",
+        "x": 100,
+        "y": 720,
+        "wires": [
+            [
+                "mq0042"
+            ]
+        ]
+    },
+    {
+        "id": "mq0042",
+        "type": "function",
+        "z": "mq0002",
+        "name": "P0",
+        "func": "\nvar g=global.get('gState')||{};\ng.pattern=0; g.auto_mode=false; g.mode='pattern';\nglobal.set('gState',g);\nmsg.payload=JSON.stringify({transition_ms:600,pattern:0,\n    brightness:g.brightness||160,auto_mode:false,mode:'pattern'});\nmsg.topic='hamk/window/all/command';\nmsg.retain=true;\nreturn msg;\n",
+        "outputs": 1,
+        "noerr": 0,
+        "x": 370,
+        "y": 720,
+        "wires": [
+            [
+                "mq0043"
+            ]
+        ]
+    },
+    {
+        "id": "mq0043",
+        "type": "mqtt out",
+        "z": "mq0002",
+        "name": "hamk/window/all/command",
+        "topic": "",
+        "qos": "1",
+        "retain": true,
+        "broker": "mq0005",
+        "x": 680,
+        "y": 720,
+        "wires": []
+    },
+    {
+        "id": "mq0044",
+        "type": "ui-button",
+        "z": "mq0002",
+        "group": "mq0013",
+        "name": "1: Ocean Waves",
+        "label": "1: Ocean Waves",
+        "order": 20,
+        "width": "3",
+        "height": "2",
+        "tooltip": "",
+        "color": "#0277BD",
+        "bgcolor": "",
+        "className": "",
+        "icon": "",
+        "iconPosition": "left",
+        "payload": "1",
+        "payloadType": "str",
+        "topic": "",
+        "topicType": "str",
+        "x": 100,
+        "y": 780,
+        "wires": [
+            [
+                "mq0045"
+            ]
+        ]
+    },
+    {
+        "id": "mq0045",
+        "type": "function",
+        "z": "mq0002",
+        "name": "P1",
+        "func": "\nvar g=global.get('gState')||{};\ng.pattern=1; g.auto_mode=false; g.mode='pattern';\nglobal.set('gState',g);\nmsg.payload=JSON.stringify({transition_ms:600,pattern:1,\n    brightness:g.brightness||160,auto_mode:false,mode:'pattern'});\nmsg.topic='hamk/window/all/command';\nmsg.retain=true;\nreturn msg;\n",
+        "outputs": 1,
+        "noerr": 0,
+        "x": 370,
+        "y": 780,
+        "wires": [
+            [
+                "mq0046"
+            ]
+        ]
+    },
+    {
+        "id": "mq0046",
+        "type": "mqtt out",
+        "z": "mq0002",
+        "name": "hamk/window/all/command",
+        "topic": "",
+        "qos": "1",
+        "retain": true,
+        "broker": "mq0005",
+        "x": 680,
+        "y": 780,
+        "wires": []
+    },
+    {
+        "id": "mq0047",
+        "type": "ui-button",
+        "z": "mq0002",
+        "group": "mq0013",
+        "name": "2: Aurora Borealis",
+        "label": "2: Aurora Borealis",
+        "order": 19,
+        "width": "3",
+        "height": "2",
+        "tooltip": "",
+        "color": "#2E7D32",
+        "bgcolor": "",
+        "className": "",
+        "icon": "",
+        "iconPosition": "left",
+        "payload": "2",
+        "payloadType": "str",
+        "topic": "",
+        "topicType": "str",
+        "x": 110,
+        "y": 840,
+        "wires": [
+            [
+                "mq0048"
+            ]
+        ]
+    },
+    {
+        "id": "mq0048",
+        "type": "function",
+        "z": "mq0002",
+        "name": "P2",
+        "func": "\nvar g=global.get('gState')||{};\ng.pattern=2; g.auto_mode=false; g.mode='pattern';\nglobal.set('gState',g);\nmsg.payload=JSON.stringify({transition_ms:600,pattern:2,\n    brightness:g.brightness||140,auto_mode:false,mode:'pattern'});\nmsg.topic='hamk/window/all/command';\nmsg.retain=true;\nreturn msg;\n",
+        "outputs": 1,
+        "noerr": 0,
+        "x": 370,
+        "y": 840,
+        "wires": [
+            [
+                "mq0049"
+            ]
+        ]
+    },
+    {
+        "id": "mq0049",
+        "type": "mqtt out",
+        "z": "mq0002",
+        "name": "hamk/window/all/command",
+        "topic": "",
+        "qos": "1",
+        "retain": true,
+        "broker": "mq0005",
+        "x": 680,
+        "y": 840,
+        "wires": []
+    },
+    {
+        "id": "mq0050",
+        "type": "ui-button",
+        "z": "mq0002",
+        "group": "mq0013",
+        "name": "3: Fireplace",
+        "label": "3: Fireplace",
+        "order": 18,
+        "width": "3",
+        "height": "2",
+        "tooltip": "",
+        "color": "#E65100",
+        "bgcolor": "",
+        "className": "",
+        "icon": "",
+        "iconPosition": "left",
+        "payload": "3",
+        "payloadType": "str",
+        "topic": "",
+        "topicType": "str",
+        "x": 90,
+        "y": 900,
+        "wires": [
+            [
+                "mq0051"
+            ]
+        ]
+    },
+    {
+        "id": "mq0051",
+        "type": "function",
+        "z": "mq0002",
+        "name": "P3",
+        "func": "\nvar g=global.get('gState')||{};\ng.pattern=3; g.auto_mode=false; g.mode='pattern';\nglobal.set('gState',g);\nmsg.payload=JSON.stringify({transition_ms:600,pattern:3,\n    brightness:g.brightness||180,auto_mode:false,mode:'pattern'});\nmsg.topic='hamk/window/all/command';\nmsg.retain=true;\nreturn msg;\n",
+        "outputs": 1,
+        "noerr": 0,
+        "x": 370,
+        "y": 900,
+        "wires": [
+            [
+                "mq0052"
+            ]
+        ]
+    },
+    {
+        "id": "mq0052",
+        "type": "mqtt out",
+        "z": "mq0002",
+        "name": "hamk/window/all/command",
+        "topic": "",
+        "qos": "1",
+        "retain": true,
+        "broker": "mq0005",
+        "x": 680,
+        "y": 900,
+        "wires": []
+    },
+    {
+        "id": "mq0053",
+        "type": "ui-button",
+        "z": "mq0002",
+        "group": "mq0013",
+        "name": "4: Starlight",
+        "label": "4: Starlight",
+        "order": 17,
+        "width": "3",
+        "height": "2",
+        "tooltip": "",
+        "color": "#4A148C",
+        "bgcolor": "",
+        "className": "",
+        "icon": "",
+        "iconPosition": "left",
+        "payload": "4",
+        "payloadType": "str",
+        "topic": "",
+        "topicType": "str",
+        "x": 90,
+        "y": 960,
+        "wires": [
+            [
+                "mq0054"
+            ]
+        ]
+    },
+    {
+        "id": "mq0054",
+        "type": "function",
+        "z": "mq0002",
+        "name": "P4",
+        "func": "\nvar g=global.get('gState')||{};\ng.pattern=4; g.auto_mode=false; g.mode='pattern';\nglobal.set('gState',g);\nmsg.payload=JSON.stringify({transition_ms:600,pattern:4,\n    brightness:g.brightness||100,auto_mode:false,mode:'pattern'});\nmsg.topic='hamk/window/all/command';\nmsg.retain=true;\nreturn msg;\n",
+        "outputs": 1,
+        "noerr": 0,
+        "x": 370,
+        "y": 960,
+        "wires": [
+            [
+                "mq0055"
+            ]
+        ]
+    },
+    {
+        "id": "mq0055",
+        "type": "mqtt out",
+        "z": "mq0002",
+        "name": "hamk/window/all/command",
+        "topic": "",
+        "qos": "1",
+        "retain": true,
+        "broker": "mq0005",
+        "x": 680,
+        "y": 960,
+        "wires": []
+    },
+    {
+        "id": "mq0056",
+        "type": "ui-button",
+        "z": "mq0002",
+        "group": "mq0013",
+        "name": "5: Comet",
+        "label": "5: Comet",
+        "order": 16,
+        "width": "3",
+        "height": "2",
+        "tooltip": "",
+        "color": "#F57F17",
+        "bgcolor": "",
+        "className": "",
+        "icon": "",
+        "iconPosition": "left",
+        "payload": "5",
+        "payloadType": "str",
+        "topic": "",
+        "topicType": "str",
+        "x": 80,
+        "y": 1020,
+        "wires": [
+            [
+                "mq0057"
+            ]
+        ]
+    },
+    {
+        "id": "mq0057",
+        "type": "function",
+        "z": "mq0002",
+        "name": "P5",
+        "func": "\nvar g=global.get('gState')||{};\ng.pattern=5; g.auto_mode=false; g.mode='pattern';\nglobal.set('gState',g);\nmsg.payload=JSON.stringify({transition_ms:600,pattern:5,\n    brightness:g.brightness||180,auto_mode:false,mode:'pattern'});\nmsg.topic='hamk/window/all/command';\nmsg.retain=true;\nreturn msg;\n",
+        "outputs": 1,
+        "noerr": 0,
+        "x": 370,
+        "y": 1020,
+        "wires": [
+            [
+                "mq0058"
+            ]
+        ]
+    },
+    {
+        "id": "mq0058",
+        "type": "mqtt out",
+        "z": "mq0002",
+        "name": "hamk/window/all/command",
+        "topic": "",
+        "qos": "1",
+        "retain": true,
+        "broker": "mq0005",
+        "x": 680,
+        "y": 1020,
+        "wires": []
+    },
+    {
+        "id": "mq0059",
+        "type": "ui-button",
+        "z": "mq0002",
+        "group": "mq0013",
+        "name": "6: Mood Lamp",
+        "label": "6: Mood Lamp",
+        "order": 15,
+        "width": "3",
+        "height": "2",
+        "tooltip": "",
+        "color": "#7B1FA2",
+        "bgcolor": "",
+        "className": "",
+        "icon": "",
+        "iconPosition": "left",
+        "payload": "6",
+        "payloadType": "str",
+        "topic": "",
+        "topicType": "str",
+        "x": 100,
+        "y": 1080,
+        "wires": [
+            [
+                "mq0060"
+            ]
+        ]
+    },
+    {
+        "id": "mq0060",
+        "type": "function",
+        "z": "mq0002",
+        "name": "P6",
+        "func": "\nvar g=global.get('gState')||{};\ng.pattern=6; g.auto_mode=false; g.mode='pattern';\nglobal.set('gState',g);\nmsg.payload=JSON.stringify({transition_ms:600,pattern:6,\n    brightness:g.brightness||150,auto_mode:false,mode:'pattern'});\nmsg.topic='hamk/window/all/command';\nmsg.retain=true;\nreturn msg;\n",
+        "outputs": 1,
+        "noerr": 0,
+        "x": 370,
+        "y": 1080,
+        "wires": [
+            [
+                "mq0061"
+            ]
+        ]
+    },
+    {
+        "id": "mq0061",
+        "type": "mqtt out",
+        "z": "mq0002",
+        "name": "hamk/window/all/command",
+        "topic": "",
+        "qos": "1",
+        "retain": true,
+        "broker": "mq0005",
+        "x": 680,
+        "y": 1080,
+        "wires": []
+    },
+    {
+        "id": "mq0062",
+        "type": "ui-button",
+        "z": "mq0002",
+        "group": "mq0013",
+        "name": "7: Curtain",
+        "label": "7: Curtain",
+        "order": 14,
+        "width": "3",
+        "height": "2",
+        "tooltip": "",
+        "color": "#BF360C",
+        "bgcolor": "",
+        "className": "",
+        "icon": "",
+        "iconPosition": "left",
+        "payload": "7",
+        "payloadType": "str",
+        "topic": "",
+        "topicType": "str",
+        "x": 80,
+        "y": 1140,
+        "wires": [
+            [
+                "mq0063"
+            ]
+        ]
+    },
+    {
+        "id": "mq0063",
+        "type": "function",
+        "z": "mq0002",
+        "name": "P7",
+        "func": "\nvar g=global.get('gState')||{};\ng.pattern=7; g.auto_mode=false; g.mode='pattern';\nglobal.set('gState',g);\nmsg.payload=JSON.stringify({transition_ms:600,pattern:7,\n    brightness:g.brightness||160,auto_mode:false,mode:'pattern'});\nmsg.topic='hamk/window/all/command';\nmsg.retain=true;\nreturn msg;\n",
+        "outputs": 1,
+        "noerr": 0,
+        "x": 370,
+        "y": 1140,
+        "wires": [
+            [
+                "mq0064"
+            ]
+        ]
+    },
+    {
+        "id": "mq0064",
+        "type": "mqtt out",
+        "z": "mq0002",
+        "name": "hamk/window/all/command",
+        "topic": "",
+        "qos": "1",
+        "retain": true,
+        "broker": "mq0005",
+        "x": 680,
+        "y": 1140,
+        "wires": []
+    },
+    {
+        "id": "mq0065",
+        "type": "ui-button",
+        "z": "mq0002",
+        "group": "mq0013",
+        "name": "8: Pulse Ring",
+        "label": "8: Pulse Ring",
+        "order": 13,
+        "width": "3",
+        "height": "2",
+        "tooltip": "",
+        "color": "#880E4F",
+        "bgcolor": "",
+        "className": "",
+        "icon": "",
+        "iconPosition": "left",
+        "payload": "8",
+        "payloadType": "str",
+        "topic": "",
+        "topicType": "str",
+        "x": 90,
+        "y": 1200,
+        "wires": [
+            [
+                "mq0066"
+            ]
+        ]
+    },
+    {
+        "id": "mq0066",
+        "type": "function",
+        "z": "mq0002",
+        "name": "P8",
+        "func": "\nvar g=global.get('gState')||{};\ng.pattern=8; g.auto_mode=false; g.mode='pattern';\nglobal.set('gState',g);\nmsg.payload=JSON.stringify({transition_ms:600,pattern:8,\n    brightness:g.brightness||180,auto_mode:false,mode:'pattern'});\nmsg.topic='hamk/window/all/command';\nmsg.retain=true;\nreturn msg;\n",
+        "outputs": 1,
+        "noerr": 0,
+        "x": 370,
+        "y": 1200,
+        "wires": [
+            [
+                "mq0067"
+            ]
+        ]
+    },
+    {
+        "id": "mq0067",
+        "type": "mqtt out",
+        "z": "mq0002",
+        "name": "hamk/window/all/command",
+        "topic": "",
+        "qos": "1",
+        "retain": true,
+        "broker": "mq0005",
+        "x": 680,
+        "y": 1200,
+        "wires": []
+    },
+    {
+        "id": "mq0068",
+        "type": "ui-button",
+        "z": "mq0002",
+        "group": "mq0013",
+        "name": "9: Waterfall",
+        "label": "9: Waterfall",
+        "order": 12,
+        "width": "3",
+        "height": "2",
+        "tooltip": "",
+        "color": "#0288D1",
+        "bgcolor": "",
+        "className": "",
+        "icon": "",
+        "iconPosition": "left",
+        "payload": "9",
+        "payloadType": "str",
+        "topic": "",
+        "topicType": "str",
+        "x": 90,
+        "y": 1260,
+        "wires": [
+            [
+                "mq0069"
+            ]
+        ]
+    },
+    {
+        "id": "mq0069",
+        "type": "function",
+        "z": "mq0002",
+        "name": "P9",
+        "func": "\nvar g=global.get('gState')||{};\ng.pattern=9; g.auto_mode=false; g.mode='pattern';\nglobal.set('gState',g);\nmsg.payload=JSON.stringify({transition_ms:600,pattern:9,\n    brightness:g.brightness||160,auto_mode:false,mode:'pattern'});\nmsg.topic='hamk/window/all/command';\nmsg.retain=true;\nreturn msg;\n",
+        "outputs": 1,
+        "noerr": 0,
+        "x": 370,
+        "y": 1260,
+        "wires": [
+            [
+                "mq0070"
+            ]
+        ]
+    },
+    {
+        "id": "mq0070",
+        "type": "mqtt out",
+        "z": "mq0002",
+        "name": "hamk/window/all/command",
+        "topic": "",
+        "qos": "1",
+        "retain": true,
+        "broker": "mq0005",
+        "x": 680,
+        "y": 1260,
+        "wires": []
+    },
+    {
+        "id": "mq0071",
+        "type": "ui-button",
+        "z": "mq0002",
+        "group": "mq0013",
+        "name": "10: Candy Cane",
+        "label": "10: Candy Cane",
+        "order": 11,
+        "width": "3",
+        "height": "2",
+        "tooltip": "",
+        "color": "#C62828",
+        "bgcolor": "",
+        "className": "",
+        "icon": "",
+        "iconPosition": "left",
+        "payload": "10",
+        "payloadType": "str",
+        "topic": "",
+        "topicType": "str",
+        "x": 100,
+        "y": 1320,
+        "wires": [
+            [
+                "mq0072"
+            ]
+        ]
+    },
+    {
+        "id": "mq0072",
+        "type": "function",
+        "z": "mq0002",
+        "name": "P10",
+        "func": "\nvar g=global.get('gState')||{};\ng.pattern=10; g.auto_mode=false; g.mode='pattern';\nglobal.set('gState',g);\nmsg.payload=JSON.stringify({transition_ms:600,pattern:10,\n    brightness:g.brightness||160,auto_mode:false,mode:'pattern'});\nmsg.topic='hamk/window/all/command';\nmsg.retain=true;\nreturn msg;\n",
+        "outputs": 1,
+        "noerr": 0,
+        "x": 370,
+        "y": 1320,
+        "wires": [
+            [
+                "mq0073"
+            ]
+        ]
+    },
+    {
+        "id": "mq0073",
+        "type": "mqtt out",
+        "z": "mq0002",
+        "name": "hamk/window/all/command",
+        "topic": "",
+        "qos": "1",
+        "retain": true,
+        "broker": "mq0005",
+        "x": 680,
+        "y": 1320,
+        "wires": []
+    },
+    {
+        "id": "mq0074",
+        "type": "ui-button",
+        "z": "mq0002",
+        "group": "mq0013",
+        "name": "11: Matrix Rain",
+        "label": "11: Matrix Rain",
+        "order": 10,
+        "width": "3",
+        "height": "2",
+        "tooltip": "",
+        "color": "#1B5E20",
+        "bgcolor": "",
+        "className": "",
+        "icon": "",
+        "iconPosition": "left",
+        "payload": "11",
+        "payloadType": "str",
+        "topic": "",
+        "topicType": "str",
+        "x": 100,
+        "y": 1380,
+        "wires": [
+            [
+                "mq0075"
+            ]
+        ]
+    },
+    {
+        "id": "mq0075",
+        "type": "function",
+        "z": "mq0002",
+        "name": "P11",
+        "func": "\nvar g=global.get('gState')||{};\ng.pattern=11; g.auto_mode=false; g.mode='pattern';\nglobal.set('gState',g);\nmsg.payload=JSON.stringify({transition_ms:600,pattern:11,\n    brightness:g.brightness||120,auto_mode:false,mode:'pattern'});\nmsg.topic='hamk/window/all/command';\nmsg.retain=true;\nreturn msg;\n",
+        "outputs": 1,
+        "noerr": 0,
+        "x": 370,
+        "y": 1380,
+        "wires": [
+            [
+                "mq0076"
+            ]
+        ]
+    },
+    {
+        "id": "mq0076",
+        "type": "mqtt out",
+        "z": "mq0002",
+        "name": "hamk/window/all/command",
+        "topic": "",
+        "qos": "1",
+        "retain": true,
+        "broker": "mq0005",
+        "x": 680,
+        "y": 1380,
+        "wires": []
+    },
+    {
+        "id": "mq0077",
+        "type": "ui-button",
+        "z": "mq0002",
+        "group": "mq0013",
+        "name": "12: Sunset",
+        "label": "12: Sunset",
+        "order": 9,
+        "width": "3",
+        "height": "2",
+        "tooltip": "",
+        "color": "#FF6F00",
+        "bgcolor": "",
+        "className": "",
+        "icon": "",
+        "iconPosition": "left",
+        "payload": "12",
+        "payloadType": "str",
+        "topic": "",
+        "topicType": "str",
+        "x": 90,
+        "y": 1440,
+        "wires": [
+            [
+                "mq0078"
+            ]
+        ]
+    },
+    {
+        "id": "mq0078",
+        "type": "function",
+        "z": "mq0002",
+        "name": "P12",
+        "func": "\nvar g=global.get('gState')||{};\ng.pattern=12; g.auto_mode=false; g.mode='pattern';\nglobal.set('gState',g);\nmsg.payload=JSON.stringify({transition_ms:600,pattern:12,\n    brightness:g.brightness||180,auto_mode:false,mode:'pattern'});\nmsg.topic='hamk/window/all/command';\nmsg.retain=true;\nreturn msg;\n",
+        "outputs": 1,
+        "noerr": 0,
+        "x": 370,
+        "y": 1440,
+        "wires": [
+            [
+                "mq0079"
+            ]
+        ]
+    },
+    {
+        "id": "mq0079",
+        "type": "mqtt out",
+        "z": "mq0002",
+        "name": "hamk/window/all/command",
+        "topic": "",
+        "qos": "1",
+        "retain": true,
+        "broker": "mq0005",
+        "x": 680,
+        "y": 1440,
+        "wires": []
+    },
+    {
+        "id": "mq0080",
+        "type": "ui-button",
+        "z": "mq0002",
+        "group": "mq0013",
+        "name": "13: Lightning",
+        "label": "13: Lightning",
+        "order": 8,
+        "width": "3",
+        "height": "2",
+        "tooltip": "",
+        "color": "#37474F",
+        "bgcolor": "",
+        "className": "",
+        "icon": "",
+        "iconPosition": "left",
+        "payload": "13",
+        "payloadType": "str",
+        "topic": "",
+        "topicType": "str",
+        "x": 90,
+        "y": 1500,
+        "wires": [
+            [
+                "mq0081"
+            ]
+        ]
+    },
+    {
+        "id": "mq0081",
+        "type": "function",
+        "z": "mq0002",
+        "name": "P13",
+        "func": "\nvar g=global.get('gState')||{};\ng.pattern=13; g.auto_mode=false; g.mode='pattern';\nglobal.set('gState',g);\nmsg.payload=JSON.stringify({transition_ms:600,pattern:13,\n    brightness:g.brightness||200,auto_mode:false,mode:'pattern'});\nmsg.topic='hamk/window/all/command';\nmsg.retain=true;\nreturn msg;\n",
+        "outputs": 1,
+        "noerr": 0,
+        "x": 370,
+        "y": 1500,
+        "wires": [
+            [
+                "mq0082"
+            ]
+        ]
+    },
+    {
+        "id": "mq0082",
+        "type": "mqtt out",
+        "z": "mq0002",
+        "name": "hamk/window/all/command",
+        "topic": "",
+        "qos": "1",
+        "retain": true,
+        "broker": "mq0005",
+        "x": 680,
+        "y": 1500,
+        "wires": []
+    },
+    {
+        "id": "mq0083",
+        "type": "ui-button",
+        "z": "mq0002",
+        "group": "mq0013",
+        "name": "14: Neon Breathing",
+        "label": "14: Neon Breathing",
+        "order": 7,
+        "width": "3",
+        "height": "2",
+        "tooltip": "",
+        "color": "#880E4F",
+        "bgcolor": "",
+        "className": "",
+        "icon": "",
+        "iconPosition": "left",
+        "payload": "14",
+        "payloadType": "str",
+        "topic": "",
+        "topicType": "str",
+        "x": 90,
+        "y": 1560,
+        "wires": [
+            [
+                "mq0084"
+            ]
+        ]
+    },
+    {
+        "id": "mq0084",
+        "type": "function",
+        "z": "mq0002",
+        "name": "P14",
+        "func": "\nvar g=global.get('gState')||{};\ng.pattern=14; g.auto_mode=false; g.mode='pattern';\nglobal.set('gState',g);\nmsg.payload=JSON.stringify({transition_ms:600,pattern:14,\n    brightness:g.brightness||180,auto_mode:false,mode:'pattern'});\nmsg.topic='hamk/window/all/command';\nmsg.retain=true;\nreturn msg;\n",
+        "outputs": 1,
+        "noerr": 0,
+        "x": 370,
+        "y": 1560,
+        "wires": [
+            [
+                "mq0085"
+            ]
+        ]
+    },
+    {
+        "id": "mq0085",
+        "type": "mqtt out",
+        "z": "mq0002",
+        "name": "hamk/window/all/command",
+        "topic": "",
+        "qos": "1",
+        "retain": true,
+        "broker": "mq0005",
+        "x": 680,
+        "y": 1560,
+        "wires": []
+    },
+    {
+        "id": "mq0086",
+        "type": "ui-button",
+        "z": "mq0002",
+        "group": "mq0013",
+        "name": "15: Christmas",
+        "label": "15: Christmas",
+        "order": 6,
+        "width": "3",
+        "height": "2",
+        "tooltip": "",
+        "color": "#1B5E20",
+        "bgcolor": "",
+        "className": "",
+        "icon": "",
+        "iconPosition": "left",
+        "payload": "15",
+        "payloadType": "str",
+        "topic": "",
+        "topicType": "str",
+        "x": 100,
+        "y": 1620,
+        "wires": [
+            [
+                "mq0087"
+            ]
+        ]
+    },
+    {
+        "id": "mq0087",
+        "type": "function",
+        "z": "mq0002",
+        "name": "P15",
+        "func": "\nvar g=global.get('gState')||{};\ng.pattern=15; g.auto_mode=false; g.mode='pattern';\nglobal.set('gState',g);\nmsg.payload=JSON.stringify({transition_ms:600,pattern:15,\n    brightness:g.brightness||160,auto_mode:false,mode:'pattern'});\nmsg.topic='hamk/window/all/command';\nmsg.retain=true;\nreturn msg;\n",
+        "outputs": 1,
+        "noerr": 0,
+        "x": 370,
+        "y": 1620,
+        "wires": [
+            [
+                "mq0088"
+            ]
+        ]
+    },
+    {
+        "id": "mq0088",
+        "type": "mqtt out",
+        "z": "mq0002",
+        "name": "hamk/window/all/command",
+        "topic": "",
+        "qos": "1",
+        "retain": true,
+        "broker": "mq0005",
+        "x": 680,
+        "y": 1620,
+        "wires": []
+    },
+    {
+        "id": "mq0089",
+        "type": "ui-button",
+        "z": "mq0002",
+        "group": "mq0013",
+        "name": "16: Police",
+        "label": "16: Police",
+        "order": 5,
+        "width": "3",
+        "height": "2",
+        "tooltip": "",
+        "color": "#0D47A1",
+        "bgcolor": "",
+        "className": "",
+        "icon": "",
+        "iconPosition": "left",
+        "payload": "16",
+        "payloadType": "str",
+        "topic": "",
+        "topicType": "str",
+        "x": 80,
+        "y": 1680,
+        "wires": [
+            [
+                "mq0090"
+            ]
+        ]
+    },
+    {
+        "id": "mq0090",
+        "type": "function",
+        "z": "mq0002",
+        "name": "P16",
+        "func": "\nvar g=global.get('gState')||{};\ng.pattern=16; g.auto_mode=false; g.mode='pattern';\nglobal.set('gState',g);\nmsg.payload=JSON.stringify({transition_ms:600,pattern:16,\n    brightness:g.brightness||200,auto_mode:false,mode:'pattern'});\nmsg.topic='hamk/window/all/command';\nmsg.retain=true;\nreturn msg;\n",
+        "outputs": 1,
+        "noerr": 0,
+        "x": 370,
+        "y": 1680,
+        "wires": [
+            [
+                "mq0091"
+            ]
+        ]
+    },
+    {
+        "id": "mq0091",
+        "type": "mqtt out",
+        "z": "mq0002",
+        "name": "hamk/window/all/command",
+        "topic": "",
+        "qos": "1",
+        "retain": true,
+        "broker": "mq0005",
+        "x": 680,
+        "y": 1680,
+        "wires": []
+    },
+    {
+        "id": "mq0092",
+        "type": "ui-button",
+        "z": "mq0002",
+        "group": "mq0013",
+        "name": "17: RGB Cycle",
+        "label": "17: RGB Cycle",
+        "order": 4,
+        "width": "3",
+        "height": "2",
+        "tooltip": "",
+        "color": "#AD1457",
+        "bgcolor": "",
+        "className": "",
+        "icon": "",
+        "iconPosition": "left",
+        "payload": "17",
+        "payloadType": "str",
+        "topic": "",
+        "topicType": "str",
+        "x": 100,
+        "y": 1740,
+        "wires": [
+            [
+                "mq0093"
+            ]
+        ]
+    },
+    {
+        "id": "mq0093",
+        "type": "function",
+        "z": "mq0002",
+        "name": "P17",
+        "func": "\nvar g=global.get('gState')||{};\ng.pattern=17; g.auto_mode=false; g.mode='pattern';\nglobal.set('gState',g);\nmsg.payload=JSON.stringify({transition_ms:600,pattern:17,\n    brightness:g.brightness||180,auto_mode:false,mode:'pattern'});\nmsg.topic='hamk/window/all/command';\nmsg.retain=true;\nreturn msg;\n",
+        "outputs": 1,
+        "noerr": 0,
+        "x": 370,
+        "y": 1740,
+        "wires": [
+            [
+                "mq0094"
+            ]
+        ]
+    },
+    {
+        "id": "mq0094",
+        "type": "mqtt out",
+        "z": "mq0002",
+        "name": "hamk/window/all/command",
+        "topic": "",
+        "qos": "1",
+        "retain": true,
+        "broker": "mq0005",
+        "x": 680,
+        "y": 1740,
+        "wires": []
+    },
+    {
+        "id": "mq0095",
+        "type": "ui-button",
+        "z": "mq0002",
+        "group": "mq0013",
+        "name": "18: Bounce",
+        "label": "18: Bounce",
+        "order": 3,
+        "width": "3",
+        "height": "2",
+        "tooltip": "",
+        "color": "#E65100",
+        "bgcolor": "",
+        "className": "",
+        "icon": "",
+        "iconPosition": "left",
+        "payload": "18",
+        "payloadType": "str",
+        "topic": "",
+        "topicType": "str",
+        "x": 90,
+        "y": 1800,
+        "wires": [
+            [
+                "mq0096"
+            ]
+        ]
+    },
+    {
+        "id": "mq0096",
+        "type": "function",
+        "z": "mq0002",
+        "name": "P18",
+        "func": "\nvar g=global.get('gState')||{};\ng.pattern=18; g.auto_mode=false; g.mode='pattern';\nglobal.set('gState',g);\nmsg.payload=JSON.stringify({transition_ms:600,pattern:18,\n    brightness:g.brightness||180,auto_mode:false,mode:'pattern'});\nmsg.topic='hamk/window/all/command';\nmsg.retain=true;\nreturn msg;\n",
+        "outputs": 1,
+        "noerr": 0,
+        "x": 370,
+        "y": 1800,
+        "wires": [
+            [
+                "mq0097"
+            ]
+        ]
+    },
+    {
+        "id": "mq0097",
+        "type": "mqtt out",
+        "z": "mq0002",
+        "name": "hamk/window/all/command",
+        "topic": "",
+        "qos": "1",
+        "retain": true,
+        "broker": "mq0005",
+        "x": 680,
+        "y": 1800,
+        "wires": []
+    },
+    {
+        "id": "mq0098",
+        "type": "ui-button",
+        "z": "mq0002",
+        "group": "mq0013",
+        "name": "19: Spectrum",
+        "label": "19: Spectrum",
+        "order": 2,
+        "width": "3",
+        "height": "2",
+        "tooltip": "",
+        "color": "#4A148C",
+        "bgcolor": "",
+        "className": "",
+        "icon": "",
+        "iconPosition": "left",
+        "payload": "19",
+        "payloadType": "str",
+        "topic": "",
+        "topicType": "str",
+        "x": 90,
+        "y": 1860,
+        "wires": [
+            [
+                "mq0099"
+            ]
+        ]
+    },
+    {
+        "id": "mq0099",
+        "type": "function",
+        "z": "mq0002",
+        "name": "P19",
+        "func": "\nvar g=global.get('gState')||{};\ng.pattern=19; g.auto_mode=false; g.mode='pattern';\nglobal.set('gState',g);\nmsg.payload=JSON.stringify({transition_ms:600,pattern:19,\n    brightness:g.brightness||180,auto_mode:false,mode:'pattern'});\nmsg.topic='hamk/window/all/command';\nmsg.retain=true;\nreturn msg;\n",
+        "outputs": 1,
+        "noerr": 0,
+        "x": 370,
+        "y": 1860,
+        "wires": [
+            [
+                "mq0100"
+            ]
+        ]
+    },
+    {
+        "id": "mq0100",
+        "type": "mqtt out",
+        "z": "mq0002",
+        "name": "hamk/window/all/command",
+        "topic": "",
+        "qos": "1",
+        "retain": true,
+        "broker": "mq0005",
+        "x": 680,
+        "y": 1860,
+        "wires": []
+    },
+    {
+        "id": "mq0101",
+        "type": "ui-button",
+        "z": "mq0002",
+        "group": "mq0013",
+        "name": "20: Finland",
+        "label": "20: Finland",
+        "order": 1,
+        "width": "3",
+        "height": "2",
+        "tooltip": "",
+        "color": "#003580",
+        "bgcolor": "",
+        "className": "",
+        "icon": "",
+        "iconPosition": "left",
+        "payload": "20",
+        "payloadType": "str",
+        "topic": "",
+        "topicType": "str",
+        "x": 90,
+        "y": 1920,
+        "wires": [
+            [
+                "mq0102"
+            ]
+        ]
+    },
+    {
+        "id": "mq0102",
+        "type": "function",
+        "z": "mq0002",
+        "name": "P20",
+        "func": "\nvar g=global.get('gState')||{};\ng.pattern=20; g.auto_mode=false; g.mode='pattern';\nglobal.set('gState',g);\nmsg.payload=JSON.stringify({transition_ms:600,pattern:20,\n    brightness:g.brightness||160,auto_mode:false,mode:'pattern'});\nmsg.topic='hamk/window/all/command';\nmsg.retain=true;\nreturn msg;\n",
+        "outputs": 1,
+        "noerr": 0,
+        "x": 370,
+        "y": 1920,
+        "wires": [
+            [
+                "mq0103"
+            ]
+        ]
+    },
+    {
+        "id": "mq0103",
+        "type": "mqtt out",
+        "z": "mq0002",
+        "name": "hamk/window/all/command",
+        "topic": "",
+        "qos": "1",
+        "retain": true,
+        "broker": "mq0005",
+        "x": 680,
+        "y": 1920,
+        "wires": []
+    },
+    {
+        "id": "mq0104",
+        "type": "ui-dropdown",
+        "z": "mq0002",
+        "group": "mq0015",
+        "name": "Select Window",
+        "label": "Select Window",
+        "order": 5,
+        "width": "6",
+        "height": "1",
+        "options": [
+            {
+                "label": "Window 1",
+                "value": "1"
+            },
+            {
+                "label": "Window 2",
+                "value": "2"
+            },
+            {
+                "label": "Window 3",
+                "value": "3"
+            },
+            {
+                "label": "Window 4",
+                "value": "4"
+            },
+            {
+                "label": "Window 5",
+                "value": "5"
+            },
+            {
+                "label": "Window 6",
+                "value": "6"
+            },
+            {
+                "label": "Window 7",
+                "value": "7"
+            },
+            {
+                "label": "Window 8",
+                "value": "8"
+            },
+            {
+                "label": "Window 9",
+                "value": "9"
+            },
+            {
+                "label": "Window 10",
+                "value": "10"
+            },
+            {
+                "label": "Window 11",
+                "value": "11"
+            },
+            {
+                "label": "Window 12",
+                "value": "12"
+            },
+            {
+                "label": "Window 13",
+                "value": "13"
+            },
+            {
+                "label": "Window 14",
+                "value": "14"
+            },
+            {
+                "label": "Window 15",
+                "value": "15"
+            },
+            {
+                "label": "Window 16",
+                "value": "16"
+            },
+            {
+                "label": "Window 17",
+                "value": "17"
+            },
+            {
+                "label": "Window 18",
+                "value": "18"
+            }
+        ],
+        "topic": "",
+        "topicType": "str",
+        "x": 100,
+        "y": 340,
+        "wires": [
+            [
+                "mq0109"
+            ]
+        ]
+    },
+    {
+        "id": "mq0105",
+        "type": "ui-dropdown",
+        "z": "mq0002",
+        "group": "mq0015",
+        "name": "Override Pattern",
+        "label": "Override Pattern",
+        "order": 4,
+        "width": "6",
+        "height": "1",
+        "options": [
+            {
+                "label": "0: Solid White",
+                "value": "0"
+            },
+            {
+                "label": "1: Ocean Waves",
+                "value": "1"
+            },
+            {
+                "label": "2: Aurora Borealis",
+                "value": "2"
+            },
+            {
+                "label": "3: Fireplace",
+                "value": "3"
+            },
+            {
+                "label": "4: Starlight",
+                "value": "4"
+            },
+            {
+                "label": "5: Comet",
+                "value": "5"
+            },
+            {
+                "label": "6: Mood Lamp",
+                "value": "6"
+            },
+            {
+                "label": "7: Curtain",
+                "value": "7"
+            },
+            {
+                "label": "8: Pulse Ring",
+                "value": "8"
+            },
+            {
+                "label": "9: Waterfall",
+                "value": "9"
+            },
+            {
+                "label": "10: Candy Cane",
+                "value": "10"
+            },
+            {
+                "label": "11: Matrix Rain",
+                "value": "11"
+            },
+            {
+                "label": "12: Sunset",
+                "value": "12"
+            },
+            {
+                "label": "13: Lightning",
+                "value": "13"
+            },
+            {
+                "label": "14: Scanner",
+                "value": "14"
+            },
+            {
+                "label": "15: Christmas",
+                "value": "15"
+            },
+            {
+                "label": "16: Police",
+                "value": "16"
+            },
+            {
+                "label": "17: RGB Cycle",
+                "value": "17"
+            },
+            {
+                "label": "18: Bounce",
+                "value": "18"
+            },
+            {
+                "label": "19: Spectrum",
+                "value": "19"
+            },
+            {
+                "label": "20: Finland",
+                "value": "20"
+            }
+        ],
+        "topic": "",
+        "topicType": "str",
+        "x": 100,
+        "y": 400,
+        "wires": [
+            [
+                "mq0110"
+            ]
+        ]
+    },
+    {
+        "id": "mq0106",
+        "type": "ui-slider",
+        "z": "mq0002",
+        "group": "mq0015",
+        "name": "Window Brightness",
+        "label": "Window Brightness",
+        "order": 3,
+        "width": "6",
+        "height": "1",
+        "outs": "all",
+        "topic": "",
+        "topicType": "str",
+        "min": "0",
+        "max": "160",
+        "step": "5",
+        "x": 110,
+        "y": 220,
+        "wires": [
+            [
+                "mq0111"
+            ]
+        ]
+    },
+    {
+        "id": "mq0107",
+        "type": "ui-button",
+        "z": "mq0002",
+        "group": "mq0015",
+        "name": "Apply Override",
+        "label": "Apply Override",
+        "order": 2,
+        "width": "3",
+        "height": "2",
+        "tooltip": "",
+        "color": "#097479",
+        "bgcolor": "",
+        "className": "",
+        "icon": "",
+        "iconPosition": "left",
+        "payload": "apply",
+        "payloadType": "str",
+        "topic": "",
+        "topicType": "str",
+        "x": 100,
+        "y": 280,
+        "wires": [
+            [
+                "mq0112"
+            ]
+        ]
+    },
+    {
+        "id": "mq0108",
+        "type": "ui-button",
+        "z": "mq0002",
+        "group": "mq0015",
+        "name": "Clear Override",
+        "label": "Clear Override",
+        "order": 1,
+        "width": "3",
+        "height": "2",
+        "tooltip": "",
+        "color": "#C62828",
+        "bgcolor": "",
+        "className": "",
+        "icon": "",
+        "iconPosition": "left",
+        "payload": "clear",
+        "payloadType": "str",
+        "topic": "",
+        "topicType": "str",
+        "x": 100,
+        "y": 460,
+        "wires": [
+            [
+                "mq0113"
+            ]
+        ]
+    },
+    {
+        "id": "mq0109",
+        "type": "function",
+        "z": "mq0002",
+        "name": "Store win",
+        "func": "global.set('selWin',msg.payload);return null;",
+        "outputs": 1,
+        "noerr": 0,
+        "x": 360,
+        "y": 340,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "mq0110",
+        "type": "function",
+        "z": "mq0002",
+        "name": "Store pat",
+        "func": "global.set('selPat',msg.payload);return null;",
+        "outputs": 1,
+        "noerr": 0,
+        "x": 360,
+        "y": 400,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "mq0111",
+        "type": "function",
+        "z": "mq0002",
+        "name": "Store bri",
+        "func": "global.set('selBri',msg.payload);return null;",
+        "outputs": 1,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 360,
+        "y": 220,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "mq0112",
+        "type": "function",
+        "z": "mq0002",
+        "name": "Apply override",
+        "func": "\nvar wid=global.get('selWin')||'1';\nvar pat=parseInt(global.get('selPat')||0);\nvar bri=parseInt(global.get('selBri')||160);\nmsg.topic='hamk/window/'+wid+'/command';\nmsg.payload=JSON.stringify({transition_ms:600,pattern:pat,brightness:bri,auto_mode:false,mode:'pattern'});\nmsg.retain=true;\nnode.status({fill:'green',shape:'dot',text:'Win '+wid+' -> Pat '+pat});\nreturn msg;\n",
+        "outputs": 1,
+        "noerr": 0,
+        "x": 380,
+        "y": 280,
+        "wires": [
+            [
+                "mq0114"
+            ]
+        ]
+    },
+    {
+        "id": "mq0113",
+        "type": "function",
+        "z": "mq0002",
+        "name": "Clear override",
+        "func": "\nvar wid=global.get('selWin')||'1';\nvar g=global.get('gState')||{};\nmsg.topic='hamk/window/'+wid+'/command';\nmsg.payload=JSON.stringify({transition_ms:600,pattern:g.pattern,\n    brightness:g.brightness,auto_mode:true,mode:'pattern'});\nmsg.retain=true;\nnode.status({fill:'grey',shape:'ring',text:'Cleared Win '+wid});\nreturn msg;\n",
+        "outputs": 1,
+        "noerr": 0,
+        "x": 380,
+        "y": 460,
+        "wires": [
+            [
+                "mq0115"
+            ]
+        ]
+    },
+    {
+        "id": "mq0114",
+        "type": "mqtt out",
+        "z": "mq0002",
+        "name": "",
+        "topic": "",
+        "qos": "1",
+        "retain": true,
+        "broker": "mq0005",
+        "x": 610,
+        "y": 280,
+        "wires": []
+    },
+    {
+        "id": "mq0115",
+        "type": "mqtt out",
+        "z": "mq0002",
+        "name": "",
+        "topic": "",
+        "qos": "1",
+        "retain": true,
+        "broker": "mq0005",
+        "x": 610,
+        "y": 460,
+        "wires": []
+    },
+    {
+        "id": "mq0116",
+        "type": "inject",
+        "z": "mq0002",
+        "name": "Temp 5s",
+        "repeat": "5",
+        "once": true,
+        "onceDelay": "0.1",
+        "x": 100,
+        "y": 520,
+        "wires": [
+            [
+                "mq0117"
+            ]
+        ]
+    },
+    {
+        "id": "mq0117",
+        "type": "function",
+        "z": "mq0002",
+        "name": "Avg temp",
+        "func": "\nvar b=global.get('boxes')||{};\nvar ol=Object.values(b).filter(function(x){return x.online;});\nmsg.payload=ol.length?parseFloat((ol.reduce(function(s,x){return s+(x.temp||20);},0)/ol.length).toFixed(1)):20;\nreturn msg;\n",
+        "outputs": 1,
+        "noerr": 0,
+        "x": 360,
+        "y": 520,
+        "wires": [
+            [
+                "mq0118"
+            ]
+        ]
+    },
+    {
+        "id": "mq0118",
+        "type": "ui-gauge",
+        "z": "mq0002",
+        "name": "Avg Temp",
+        "group": "mq0016",
+        "order": 1,
+        "value": "payload",
+        "valueType": "msg",
+        "width": "3",
+        "height": "3",
+        "gtype": "gauge-half",
+        "title": "",
+        "alwaysShowTitle": false,
+        "units": "C",
+        "icon": "mdi-thermometer",
+        "prefix": "",
+        "suffix": "C",
+        "segments": [
+            {
+                "from": "10",
+                "color": "#5cd65c",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "24",
+                "color": "#ffc800",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "30",
+                "color": "#ea5353",
+                "text": "",
+                "textType": "label"
+            }
+        ],
+        "min": "10",
+        "max": "40",
+        "sizeThickness": "",
+        "sizeGap": "",
+        "sizeKeyThickness": "",
+        "className": "",
+        "x": 620,
+        "y": 520,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "bx0952",
+        "type": "inject",
+        "z": "mq0002",
+        "name": "Box status 3s",
+        "repeat": "3",
+        "once": true,
+        "onceDelay": "1",
+        "x": 120,
+        "y": 2000,
+        "wires": [
+            [
+                "bx0953"
+            ]
+        ]
+    },
+    {
+        "id": "bx0953",
+        "type": "function",
+        "z": "mq0002",
+        "name": "Build box status",
+        "func": "\nvar PATS = [\"Solid White\", \"Ocean Waves\", \"Aurora Borealis\", \"Fireplace\", \"Starlight\", \"Comet\", \"Mood Lamp\", \"Curtain\", \"Pulse Ring\", \"Waterfall\", \"Candy Cane\", \"Matrix Rain\", \"Sunset\", \"Lightning\", \"Neon Breathing\", \"Christmas\", \"Police\", \"RGB Cycle\", \"Bounce\", \"Spectrum\", \"Finland\"];\nvar boxes = global.get('boxes') || {};\nvar now   = Date.now();\nvar rows  = [];\nfor (var id = 1; id <= 18; id++) {\n    var b = boxes[String(id)];\n    if (b) {\n        var sec = Math.round((now - (b.last_seen||0)) / 1000);\n        var ago = b.online\n            ? (sec < 60 ? sec + 's' : Math.round(sec/60) + 'm')\n            : 'Offline';\n        rows.push({\n            id:   id,\n            online: b.online || false,\n            pat:  PATS[b.pattern||0] || '?',\n            temp: parseFloat(b.temp||0).toFixed(1) + '°C',\n            t:    parseFloat(b.temp||0),\n            rssi: (b.rssi||'--') + ' dBm',\n            ip:   b.ip || '--',\n            ago:  ago\n        });\n    } else {\n        rows.push({id:id,online:false,pat:'--',temp:'--',t:0,rssi:'--',ip:'--',ago:'Never'});\n    }\n}\nmsg.payload = rows;\nreturn msg;\n",
+        "outputs": 1,
+        "noerr": 0,
+        "x": 440,
+        "y": 2000,
+        "wires": [
+            [
+                "bx0954"
+            ]
+        ]
+    },
+    {
+        "id": "bx0954",
+        "type": "ui-template",
+        "z": "mq0002",
+        "group": "bx0951",
+        "name": "Box Status Table",
+        "order": 1,
+        "width": "12",
+        "height": "10",
+        "format": "<template>\n  <div style=\"padding:4px;font-family:monospace;font-size:12px;\">\n    <table style=\"width:100%;border-collapse:collapse;min-width:600px;\">\n      <thead>\n        <tr style=\"background:#097479;color:#fff;position:sticky;top:0;\">\n          <th style=\"padding:6px 8px;text-align:center;min-width:60px;\">Box</th>\n          <th style=\"padding:6px 8px;text-align:center;min-width:80px;\">Status</th>\n          <th style=\"padding:6px 8px;text-align:left;min-width:140px;\">Pattern</th>\n          <th style=\"padding:6px 8px;text-align:center;min-width:70px;\">Temp</th>\n          <th style=\"padding:6px 8px;text-align:center;min-width:80px;\">Signal</th>\n          <th style=\"padding:6px 8px;text-align:left;min-width:110px;\">IP Address</th>\n          <th style=\"padding:6px 8px;text-align:center;min-width:80px;\">Last Seen</th>\n        </tr>\n      </thead>\n      <tbody>\n        <tr v-for=\"(b,i) in msg.payload\" :key=\"b.id\"\n            :style=\"{background: i%2===0?'#1a1a1a':'#222'}\">\n          <td style=\"padding:5px 8px;text-align:center;font-weight:bold;color:#4db6ac;\">\n            {{b.id}}\n          </td>\n          <td style=\"padding:5px 8px;text-align:center;\">\n            <span :style=\"{color: b.online ? '#66bb6a':'#ef5350',fontWeight:'bold'}\">\n              {{ b.online ? '&#9679; Online' : '&#9675; Offline' }}\n            </span>\n          </td>\n          <td style=\"padding:5px 8px;color:#ccc;\">{{b.pat}}</td>\n          <td style=\"padding:5px 8px;text-align:center;\"\n              :style=\"{color: b.t>28?'#ef5350':b.t>24?'#ffa726':'#66bb6a'}\">\n            {{b.temp}}\n          </td>\n          <td style=\"padding:5px 8px;text-align:center;color:#90a4ae;\">{{b.rssi}}</td>\n          <td style=\"padding:5px 8px;color:#78909c;\">{{b.ip}}</td>\n          <td style=\"padding:5px 8px;text-align:center;color:#616161;\">{{b.ago}}</td>\n        </tr>\n      </tbody>\n    </table>\n    <div style=\"margin-top:6px;color:#555;font-size:11px;padding:0 4px;\">\n      Online: <span style=\"color:#66bb6a;font-weight:bold;\">\n        {{msg.payload.filter(b=>b.online).length}}\n      </span> / 18 boxes\n    </div>\n  </div>\n</template>",
+        "storeOutMessages": true,
+        "resendOnRefresh": true,
+        "templateScope": "local",
+        "className": "",
+        "x": 790,
+        "y": 2000,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "fx1102",
+        "type": "ui-switch",
+        "z": "mq0002",
+        "name": "Auto Schedule",
+        "label": "Auto Schedule Mode",
+        "group": "mq0018",
+        "order": 2,
+        "width": "6",
+        "height": "1",
+        "topic": "",
+        "topicType": "str",
+        "onvalue": "true",
+        "onvalueType": "str",
+        "offvalue": "false",
+        "offvalueType": "str",
+        "x": 100,
+        "y": 2060,
+        "wires": [
+            [
+                "fx1103"
+            ]
+        ]
+    },
+    {
+        "id": "fx1103",
+        "type": "function",
+        "z": "mq0002",
+        "name": "Toggle auto",
+        "func": "\nvar g=global.get('gState')||{};\ng.auto_mode=(msg.payload==='true'||msg.payload===true);\nglobal.set('gState',g);\nmsg.payload=JSON.stringify({transition_ms:0,pattern:g.pattern,\n    brightness:g.brightness,auto_mode:g.auto_mode,mode:'pattern'});\nmsg.retain=true;\nnode.status({fill:g.auto_mode?'green':'grey',shape:'dot',\n    text:'Auto: '+(g.auto_mode?'ON':'OFF')});\nreturn msg;\n",
+        "outputs": 1,
+        "noerr": 0,
+        "x": 430,
+        "y": 2060,
+        "wires": [
+            [
+                "fx1104"
+            ]
+        ]
+    },
+    {
+        "id": "fx1104",
+        "type": "mqtt out",
+        "z": "mq0002",
+        "name": "Auto pub",
+        "topic": "hamk/window/all/command",
+        "qos": "1",
+        "retain": true,
+        "broker": "mq0005",
+        "x": 760,
+        "y": 2060,
+        "wires": []
+    },
+    {
+        "id": "sc1201",
+        "type": "ui-dropdown",
+        "z": "mq0002",
+        "group": "mq0018",
+        "name": "Hour",
+        "label": "Hour",
+        "order": 6,
+        "width": "3",
+        "height": "1",
+        "options": [
+            {
+                "label": "00:00",
+                "value": "0"
+            },
+            {
+                "label": "01:00",
+                "value": "1"
+            },
+            {
+                "label": "02:00",
+                "value": "2"
+            },
+            {
+                "label": "03:00",
+                "value": "3"
+            },
+            {
+                "label": "04:00",
+                "value": "4"
+            },
+            {
+                "label": "05:00",
+                "value": "5"
+            },
+            {
+                "label": "06:00",
+                "value": "6"
+            },
+            {
+                "label": "07:00",
+                "value": "7"
+            },
+            {
+                "label": "08:00",
+                "value": "8"
+            },
+            {
+                "label": "09:00",
+                "value": "9"
+            },
+            {
+                "label": "10:00",
+                "value": "10"
+            },
+            {
+                "label": "11:00",
+                "value": "11"
+            },
+            {
+                "label": "12:00",
+                "value": "12"
+            },
+            {
+                "label": "13:00",
+                "value": "13"
+            },
+            {
+                "label": "14:00",
+                "value": "14"
+            },
+            {
+                "label": "15:00",
+                "value": "15"
+            },
+            {
+                "label": "16:00",
+                "value": "16"
+            },
+            {
+                "label": "17:00",
+                "value": "17"
+            },
+            {
+                "label": "18:00",
+                "value": "18"
+            },
+            {
+                "label": "19:00",
+                "value": "19"
+            },
+            {
+                "label": "20:00",
+                "value": "20"
+            },
+            {
+                "label": "22:00",
+                "value": "22"
+            },
+            {
+                "label": "23:00",
+                "value": "23"
+            }
+        ],
+        "topic": "",
+        "topicType": "str",
+        "x": 70,
+        "y": 2120,
+        "wires": [
+            [
+                "sc1206"
+            ]
+        ]
+    },
+    {
+        "id": "sc1202",
+        "type": "ui-dropdown",
+        "z": "mq0002",
+        "group": "mq0018",
+        "name": "Minute",
+        "label": "Minute",
+        "order": 5,
+        "width": "2",
+        "height": "1",
+        "options": [
+            {
+                "label": ":00",
+                "value": "0"
+            },
+            {
+                "label": ":05",
+                "value": "5"
+            },
+            {
+                "label": ":10",
+                "value": "10"
+            },
+            {
+                "label": ":15",
+                "value": "15"
+            },
+            {
+                "label": ":20",
+                "value": "20"
+            },
+            {
+                "label": ":25",
+                "value": "25"
+            },
+            {
+                "label": ":30",
+                "value": "30"
+            },
+            {
+                "label": ":35",
+                "value": "35"
+            },
+            {
+                "label": ":40",
+                "value": "40"
+            },
+            {
+                "label": ":45",
+                "value": "45"
+            },
+            {
+                "label": ":50",
+                "value": "50"
+            },
+            {
+                "label": ":55",
+                "value": "55"
+            }
+        ],
+        "topic": "",
+        "topicType": "str",
+        "x": 70,
+        "y": 2180,
+        "wires": [
+            [
+                "sc1207"
+            ]
+        ]
+    },
+    {
+        "id": "sc1203",
+        "type": "ui-dropdown",
+        "z": "mq0002",
+        "group": "mq0018",
+        "name": "Pattern",
+        "label": "Pattern",
+        "order": 4,
+        "width": "4",
+        "height": "1",
+        "options": [
+            {
+                "label": "0: Solid White",
+                "value": "0"
+            },
+            {
+                "label": "1: Ocean Waves",
+                "value": "1"
+            },
+            {
+                "label": "2: Aurora Borealis",
+                "value": "2"
+            },
+            {
+                "label": "3: Fireplace",
+                "value": "3"
+            },
+            {
+                "label": "4: Starlight",
+                "value": "4"
+            },
+            {
+                "label": "5: Comet",
+                "value": "5"
+            },
+            {
+                "label": "6: Mood Lamp",
+                "value": "6"
+            },
+            {
+                "label": "7: Curtain",
+                "value": "7"
+            },
+            {
+                "label": "8: Pulse Ring",
+                "value": "8"
+            },
+            {
+                "label": "9: Waterfall",
+                "value": "9"
+            },
+            {
+                "label": "10: Candy Cane",
+                "value": "10"
+            },
+            {
+                "label": "11: Matrix Rain",
+                "value": "11"
+            },
+            {
+                "label": "12: Sunset",
+                "value": "12"
+            },
+            {
+                "label": "13: Lightning",
+                "value": "13"
+            },
+            {
+                "label": "14: Scanner",
+                "value": "14"
+            },
+            {
+                "label": "15: Christmas",
+                "value": "15"
+            },
+            {
+                "label": "16: Police",
+                "value": "16"
+            },
+            {
+                "label": "17: RGB Cycle",
+                "value": "17"
+            },
+            {
+                "label": "18: Bounce",
+                "value": "18"
+            },
+            {
+                "label": "19: Spectrum",
+                "value": "19"
+            },
+            {
+                "label": "20: Finland",
+                "value": "20"
+            }
+        ],
+        "topic": "",
+        "topicType": "str",
+        "x": 80,
+        "y": 2240,
+        "wires": [
+            [
+                "sc1208"
+            ]
+        ]
+    },
+    {
+        "id": "sc1204",
+        "type": "ui-button",
+        "z": "mq0002",
+        "group": "mq0018",
+        "name": "+ Add to Schedule",
+        "label": "+ Add to Schedule",
+        "order": 3,
+        "width": "3",
+        "height": "1",
+        "color": "#097479",
+        "bgcolor": "",
+        "className": "",
+        "icon": "",
+        "iconPosition": "left",
+        "payload": "add",
+        "payloadType": "str",
+        "topic": "",
+        "topicType": "str",
+        "x": 110,
+        "y": 2360,
+        "wires": [
+            [
+                "sc1209"
+            ]
+        ]
+    },
+    {
+        "id": "sc1205",
+        "type": "ui-button",
+        "z": "mq0002",
+        "group": "mq0018",
+        "name": "Clear All",
+        "label": "Clear All",
+        "order": 1,
+        "width": "3",
+        "height": "1",
+        "color": "#C62828",
+        "bgcolor": "",
+        "className": "",
+        "icon": "",
+        "iconPosition": "left",
+        "payload": "clear",
+        "payloadType": "str",
+        "topic": "",
+        "topicType": "str",
+        "x": 80,
+        "y": 2420,
+        "wires": [
+            [
+                "sc1210"
+            ]
+        ]
+    },
+    {
+        "id": "sc1206",
+        "type": "function",
+        "z": "mq0002",
+        "name": "Store hour",
+        "func": "global.set('newH',msg.payload);return null;",
+        "outputs": 1,
+        "noerr": 0,
+        "x": 430,
+        "y": 2120,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "sc1207",
+        "type": "function",
+        "z": "mq0002",
+        "name": "Store min",
+        "func": "global.set('newM',msg.payload);return null;",
+        "outputs": 1,
+        "noerr": 0,
+        "x": 420,
+        "y": 2180,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "sc1208",
+        "type": "function",
+        "z": "mq0002",
+        "name": "Store pat",
+        "func": "global.set('newP',msg.payload);return null;",
+        "outputs": 1,
+        "noerr": 0,
+        "x": 420,
+        "y": 2240,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "sc1209",
+        "type": "function",
+        "z": "mq0002",
+        "name": "Add entry",
+        "func": "\nvar PATS = [\"Solid White\", \"Ocean Waves\", \"Aurora Borealis\", \"Fireplace\", \"Starlight\", \"Comet\", \"Mood Lamp\", \"Curtain\", \"Pulse Ring\", \"Waterfall\", \"Candy Cane\", \"Matrix Rain\", \"Sunset\", \"Lightning\", \"Neon Breathing\", \"Christmas\", \"Police\", \"RGB Cycle\", \"Bounce\", \"Spectrum\", \"Finland\"];\nvar g = global.get('gState') || {};\nvar h = parseInt(global.get('newH') || 8);\nvar m = parseInt(global.get('newM') || 0);\nvar p = parseInt(global.get('newP') || 0);\nif(!g.schedule) g.schedule = [];\ng.schedule.push([h, m, p]);\ng.schedule.sort(function(a,b){ return a[0]*60+a[1]-(b[0]*60+b[1]); });\nglobal.set('gState', g);\nnode.status({fill:'green',shape:'dot',text:'Added '+h+':'+('0'+m).slice(-2)+' Pat '+p});\n// Return formatted text for display\nvar lines = g.schedule.map(function(e,i){\n    return (i+1)+'. '+String(e[0]).padStart(2,'0')+':'+String(e[1]).padStart(2,'0')+' → '+e[2]+': '+(PATS[e[2]]||'?');\n});\nmsg.payload = lines.join(' | ');\nreturn msg;\n",
+        "outputs": 1,
+        "noerr": 0,
+        "x": 420,
+        "y": 2360,
+        "wires": [
+            [
+                "nt1301"
+            ]
+        ]
+    },
+    {
+        "id": "sc1210",
+        "type": "function",
+        "z": "mq0002",
+        "name": "Clear schedule",
+        "func": "\nvar g = global.get('gState') || {};\ng.schedule = [];\nglobal.set('gState', g);\nnode.status({fill:'grey',shape:'dot',text:'Cleared'});\nmsg.payload = 'No entries yet. Add entries above.';\nreturn msg;\n",
+        "outputs": 1,
+        "noerr": 0,
+        "x": 440,
+        "y": 2420,
+        "wires": [
+            [
+                "nt1301"
+            ]
+        ]
+    },
+    {
+        "id": "sc1212",
+        "type": "inject",
+        "z": "mq0002",
+        "name": "Load sched 10s",
+        "repeat": "10",
+        "once": true,
+        "onceDelay": "2",
+        "x": 130,
+        "y": 2480,
+        "wires": [
+            [
+                "sc1213"
+            ]
+        ]
+    },
+    {
+        "id": "sc1213",
+        "type": "function",
+        "z": "mq0002",
+        "name": "Load for display",
+        "func": "\nvar g = global.get('gState') || {};\nmsg.payload = {schedule: g.schedule || []};\nreturn msg;\n",
+        "outputs": 1,
+        "noerr": 0,
+        "x": 440,
+        "y": 2480,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "nt1301",
+        "type": "ui-text",
+        "z": "mq0002",
+        "group": "fx1101",
+        "order": 1,
+        "width": "12",
+        "height": "1",
+        "name": "Schedule List",
+        "label": "Current Schedule",
+        "format": "{{msg.payload}}",
+        "layout": "row-left",
+        "style": true,
+        "font": "",
+        "fontSize": "13",
+        "color": "#cccccc",
+        "className": "",
+        "x": 820,
+        "y": 2360,
+        "wires": []
+    },
+    {
+        "id": "nt1302",
+        "type": "function",
+        "z": "mq0002",
+        "name": "Format schedule",
+        "func": "\nvar PATS = [\"Solid White\", \"Ocean Waves\", \"Aurora Borealis\", \"Fireplace\", \"Starlight\", \"Comet\", \"Mood Lamp\", \"Curtain\", \"Pulse Ring\", \"Waterfall\", \"Candy Cane\", \"Matrix Rain\", \"Sunset\", \"Lightning\", \"Neon Breathing\", \"Christmas\", \"Police\", \"RGB Cycle\", \"Bounce\", \"Spectrum\", \"Finland\"];\nvar g = global.get('gState') || {};\nvar sched = g.schedule || [];\nif(sched.length === 0){\n    msg.payload = 'No entries yet. Add entries above.';\n    return msg;\n}\nvar lines = sched.map(function(e, i){\n    var h = String(e[0]).padStart(2,'0');\n    var m = String(e[1]).padStart(2,'0');\n    var p = PATS[e[2]] || '?';\n    return (i+1)+'. '+h+':'+m+' → '+e[2]+': '+p;\n});\nmsg.payload = lines.join(' | ');\nreturn msg;\n",
+        "outputs": 1,
+        "noerr": 0,
+        "x": 450,
+        "y": 2300,
+        "wires": [
+            [
+                "nt1301"
+            ]
+        ]
+    },
+    {
+        "id": "nt1303",
+        "type": "inject",
+        "z": "mq0002",
+        "name": "Refresh sched 10s",
+        "repeat": "10",
+        "once": true,
+        "onceDelay": "2",
+        "x": 140,
+        "y": 2300,
+        "wires": [
+            [
+                "nt1302"
+            ]
+        ]
+    },
+    {
+        "id": "mq0119",
+        "type": "inject",
+        "z": "mq0003",
+        "name": "Schedule 20s",
+        "repeat": "20",
+        "once": true,
+        "onceDelay": "0.1",
+        "x": 120,
+        "y": 100,
+        "wires": [
+            [
+                "mq0120"
+            ]
+        ]
+    },
+    {
+        "id": "mq0120",
+        "type": "function",
+        "z": "mq0003",
+        "name": "Auto scheduler",
+        "func": "\nvar g=global.get('gState')||{};\nif(!g.auto_mode||g.mode!=='pattern') return null;\nvar now=new Date(),h=now.getHours(),m=now.getMinutes(),target=-1;\nvar sched=(g.schedule||[]).slice().sort(function(a,b){return a[0]*60+a[1]-(b[0]*60+b[1]);});\nfor(var i=0;i<sched.length;i++) if(h*60+m>=sched[i][0]*60+sched[i][1]) target=sched[i][2];\nvar boxes=global.get('boxes')||{};\nvar online=Object.values(boxes).filter(function(b){return b.online;});\nif(online.length){\n    var avg=online.reduce(function(s,b){return s+(b.temp||20);},0)/online.length;\n    if(avg>28) target=7;\n    else if(avg<12) target=1;\n}\nif(target<0||target===g.pattern) return null;\ng.pattern=target; global.set('gState',g);\nmsg.payload=JSON.stringify({transition_ms:2000,pattern:target,\n    brightness:g.brightness,auto_mode:true,mode:'pattern'});\nmsg.topic='hamk/window/all/command'; msg.retain=true;\nnode.status({fill:'green',shape:'dot',text:'Schedule -> Pattern '+target});\nreturn msg;\n",
+        "outputs": 1,
+        "noerr": 0,
+        "x": 360,
+        "y": 100,
+        "wires": [
+            [
+                "mq0121"
+            ]
+        ]
+    },
+    {
+        "id": "mq0121",
+        "type": "mqtt out",
+        "z": "mq0003",
+        "name": "hamk/window/all/command",
+        "topic": "hamk/window/all/command",
+        "qos": "1",
+        "retain": true,
+        "broker": "mq0005",
+        "x": 600,
+        "y": 100,
+        "wires": []
+    },
+    {
+        "id": "mq0122",
+        "type": "inject",
+        "z": "mq0004",
+        "name": "Boot init",
+        "repeat": "",
+        "once": true,
+        "onceDelay": "0.1",
+        "x": 100,
+        "y": 120,
+        "wires": [
+            [
+                "mq0123"
+            ]
+        ]
+    },
+    {
+        "id": "mq0123",
+        "type": "function",
+        "z": "mq0004",
+        "name": "Init state",
+        "func": "\nvar g=global.get('gState')||{pattern:0,brightness:160,auto_mode:true,mode:'pattern',\nschedule:[[6,0,1],[8,0,0],[12,0,0],[17,0,12],[19,0,2],[21,0,6],[23,0,3]]};\nglobal.set('boxes',global.get('boxes')||{});\nglobal.set('gState',g);\nmsg.payload={ok:true}; return msg;\n",
+        "outputs": 1,
+        "noerr": 0,
+        "x": 300,
+        "y": 120,
+        "wires": [
+            [
+                "mq0124"
+            ]
+        ]
+    },
+    {
+        "id": "mq0124",
+        "type": "function",
+        "z": "mq0004",
+        "name": "Boot command",
+        "func": "\nvar g=global.get('gState')||{};\nmsg.payload=JSON.stringify({transition_ms:0,pattern:g.pattern,\n    brightness:g.brightness,auto_mode:g.auto_mode,mode:'pattern'});\nmsg.retain=true; return msg;\n",
+        "outputs": 1,
+        "noerr": 0,
+        "x": 480,
+        "y": 120,
+        "wires": [
+            [
+                "mq0125"
+            ]
+        ]
+    },
+    {
+        "id": "mq0125",
+        "type": "mqtt out",
+        "z": "mq0004",
+        "name": "hamk/window/all/command",
+        "topic": "hamk/window/all/command",
+        "qos": "1",
+        "retain": true,
+        "broker": "mq0005",
+        "x": 720,
+        "y": 120,
+        "wires": []
+    },
+    {
+        "id": "pi0991",
+        "type": "inject",
+        "z": "mq0004",
+        "name": "Detect Pi IP",
+        "repeat": "30",
+        "once": true,
+        "onceDelay": "2",
+        "x": 110,
+        "y": 240,
+        "wires": [
+            [
+                "pi0992"
+            ]
+        ]
+    },
+    {
+        "id": "pi0992",
+        "type": "function",
+        "z": "mq0004",
+        "name": "Store Pi IP",
+        "func": "\nvar ip = msg.payload.trim();\nglobal.set(\"piIP\", ip);\nnode.status({fill:\"green\",shape:\"dot\",text:\"Pi IP: \"+ip});\nreturn null;\n",
+        "outputs": 1,
+        "noerr": 0,
+        "x": 340,
+        "y": 240,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "tx0603",
+        "type": "ui-text-input",
+        "z": "mx0301",
+        "group": "tx0602",
+        "name": "Text Message (A-Z 0-9)",
+        "label": "Text Message (A-Z 0-9)",
+        "order": 5,
+        "width": "6",
+        "height": "1",
+        "topic": "text_msg",
+        "topicType": "str",
+        "mode": "text",
+        "delay": "300",
+        "passthru": false,
+        "sendOnBlur": true,
+        "sendOnEnter": true,
+        "x": 130,
+        "y": 120,
+        "wires": [
+            [
+                "tx0604"
+            ]
+        ]
+    },
+    {
+        "id": "tx0604",
+        "type": "function",
+        "z": "mx0301",
+        "name": "Store message",
+        "func": "\nvar g=global.get('gState')||{};\ng.text=msg.payload.toUpperCase();\nglobal.set('gState',g);\nglobal.set('scrollOffset',0);\nnode.status({fill:'blue',shape:'dot',text:g.text});\nreturn null;\n",
+        "outputs": 1,
+        "noerr": 0,
+        "x": 360,
+        "y": 120,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "tx0605",
+        "type": "ui-slider",
+        "z": "mx0301",
+        "group": "tx0602",
+        "name": "Scroll Speed (ms/step)",
+        "label": "Scroll Speed (ms/step)",
+        "order": 4,
+        "width": "6",
+        "height": "1",
+        "outs": "all",
+        "topic": "",
+        "topicType": "str",
+        "min": "30",
+        "max": "500",
+        "step": "10",
+        "x": 120,
+        "y": 180,
+        "wires": [
+            [
+                "tx0606"
+            ]
+        ]
+    },
+    {
+        "id": "tx0606",
+        "type": "function",
+        "z": "mx0301",
+        "name": "Set speed",
+        "func": "\nvar g=global.get('gState')||{};\ng.text_speed=parseInt(msg.payload);\nglobal.set('gState',g);\nreturn null;\n",
+        "outputs": 1,
+        "noerr": 0,
+        "x": 360,
+        "y": 180,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "tx0607",
+        "type": "ui-slider",
+        "z": "mx0301",
+        "group": "tx0602",
+        "name": "Text Brightness",
+        "label": "Text Brightness",
+        "order": 3,
+        "width": "6",
+        "height": "1",
+        "outs": "all",
+        "topic": "",
+        "topicType": "str",
+        "min": "10",
+        "max": "160",
+        "step": "5",
+        "x": 100,
+        "y": 240,
+        "wires": [
+            [
+                "tx0608"
+            ]
+        ]
+    },
+    {
+        "id": "tx0608",
+        "type": "function",
+        "z": "mx0301",
+        "name": "Set brightness",
+        "func": "\nvar g=global.get('gState')||{};\ng.brightness=parseInt(msg.payload);\nglobal.set('gState',g);\n// Also update all boxes brightness live\nmsg.payload=JSON.stringify({brightness:g.brightness});\nmsg.topic='hamk/window/all/command';\nmsg.retain=true;\nreturn msg;\n",
+        "outputs": 1,
+        "noerr": 0,
+        "x": 380,
+        "y": 240,
+        "wires": [
+            [
+                "tx0609"
+            ]
+        ]
+    },
+    {
+        "id": "tx0609",
+        "type": "mqtt out",
+        "z": "mx0301",
+        "name": "Bri pub",
+        "topic": "",
+        "qos": "1",
+        "retain": true,
+        "broker": "mq0005",
+        "x": 780,
+        "y": 240,
+        "wires": []
+    },
+    {
+        "id": "tx0610",
+        "type": "ui-button",
+        "z": "mx0301",
+        "group": "tx0602",
+        "name": "▶ Start Scrolling",
+        "label": "▶ Start Scrolling",
+        "order": 2,
+        "width": "3",
+        "height": "1",
+        "tooltip": "",
+        "color": "#097479",
+        "bgcolor": "",
+        "className": "",
+        "icon": "",
+        "iconPosition": "left",
+        "payload": "start",
+        "payloadType": "str",
+        "topic": "",
+        "topicType": "str",
+        "x": 100,
+        "y": 300,
+        "wires": [
+            [
+                "tx0612"
+            ]
+        ]
+    },
+    {
+        "id": "tx0611",
+        "type": "ui-button",
+        "z": "mx0301",
+        "group": "tx0602",
+        "name": "■ Stop / Return to Patterns",
+        "label": "■ Stop / Return to Patterns",
+        "order": 1,
+        "width": "3",
+        "height": "1",
+        "tooltip": "",
+        "color": "#C62828",
+        "bgcolor": "",
+        "className": "",
+        "icon": "",
+        "iconPosition": "left",
+        "payload": "stop",
+        "payloadType": "str",
+        "topic": "",
+        "topicType": "str",
+        "x": 140,
+        "y": 360,
+        "wires": [
+            [
+                "tx0613"
+            ]
+        ]
+    },
+    {
+        "id": "tx0612",
+        "type": "function",
+        "z": "mx0301",
+        "name": "Start text mode",
+        "func": "var g = global.get('gState') || {};\ng.mode = 'text';\ng.text_running = true;\nif(!g.text) g.text = 'HAMK SMART WINDOW';\nglobal.set('gState', g);\nglobal.set('scrollOffset', 0);\nglobal.set('lastScrollTick', 0);\nmsg.payload = JSON.stringify({\n    transition_ms: 300, mode: 'text',\n    pattern: g.pattern, brightness: g.brightness, auto_mode: false\n});\nmsg.topic  = 'hamk/window/all/command';\nmsg.retain = true;\nnode.status({fill:'green',shape:'dot',text:'Text mode started: ' + g.text});\nreturn msg;",
+        "outputs": 1,
+        "noerr": 0,
+        "x": 380,
+        "y": 300,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "tx0613",
+        "type": "function",
+        "z": "mx0301",
+        "name": "Stop text mode",
+        "func": "\nvar g = global.get('gState') || {};\ng.mode = 'pattern'; g.text_running = false;\nglobal.set('gState', g);\nglobal.set('scrollOffset', 0);\nmsg.payload = JSON.stringify({\n    transition_ms: 600, mode: 'pattern',\n    pattern: g.pattern, brightness: g.brightness, auto_mode: g.auto_mode\n});\nmsg.topic  = 'hamk/window/all/command';\nmsg.retain = true;\nreturn msg;\n",
+        "outputs": 1,
+        "noerr": 0,
+        "x": 380,
+        "y": 360,
+        "wires": [
+            [
+                "tx0615"
+            ]
+        ]
+    },
+    {
+        "id": "tx0616",
+        "type": "mqtt out",
+        "z": "mx0301",
+        "name": "Start pub",
+        "topic": "hamk/window/all/command",
+        "qos": "1",
+        "retain": true,
+        "broker": "mq0005",
+        "x": 780,
+        "y": 300,
+        "wires": []
+    },
+    {
+        "id": "tx0615",
+        "type": "mqtt out",
+        "z": "mx0301",
+        "name": "Stop pub",
+        "topic": "hamk/window/all/command",
+        "qos": "1",
+        "retain": true,
+        "broker": "mq0005",
+        "x": 780,
+        "y": 360,
+        "wires": []
+    },
+    {
+        "id": "tx0617",
+        "type": "function",
+        "z": "mx0301",
+        "name": "Speed gate",
+        "func": "var g     = global.get('gState') || {};\nvar speed = g.text_speed || 100;\nvar last  = global.get('lastScrollTick') || 0;\nvar now   = Date.now();\nif(g.mode !== 'text' || !g.text_running) return null;\nif(now - last < speed) return null;\nglobal.set('lastScrollTick', now);\nreturn msg;",
+        "outputs": 1,
+        "noerr": 0,
+        "x": 370,
+        "y": 420,
+        "wires": [
+            [
+                "tx0618"
+            ]
+        ]
+    },
+    {
+        "id": "tx0618",
+        "type": "function",
+        "z": "mx0301",
+        "name": "Scroller + publisher",
+        "func": "\n// ── Smart Window 24×12 Matrix Text Scroller ──────────────\n// Grid: 6 columns × 3 rows of boxes\n// Each box: 4×4 LED border frame (interior 2×2 has no LEDs)\n// Matrix: 24 wide × 12 tall\n// LED wiring: start bottom-right, UP right edge, LEFT top, DOWN left, RIGHT bottom\n//\n// LOCAL_TO_LED[local_row][local_col] = led_index\n// -1 means no physical LED at that position (interior)\nvar LOCAL_TO_LED = [\n    [ 8,  6,  5,  4],  // local row 0 = top    edge (right→left mapped to col 0..3)\n    [ 9, -1, -1,  2],  // local row 1 = left+right only\n    [10, -1, -1,  1],  // local row 2 = left+right only\n    [12, 13, 14, 15]   // local row 3 = bottom edge\n];\n\nvar BOXES_COLS = 6;\nvar BOXES_ROWS = 3;\nvar MATRIX_W   = 24;  // BOXES_COLS * 4\nvar MATRIX_H   = 12;  // BOXES_ROWS * 4\n\nvar g = global.get('gState') || {};\nif (!g.text_running || g.mode !== 'text') return null;\n\nvar text   = (g.text || 'HAMK SMART WINDOW').toUpperCase();\nvar fg     = g.text_fg || [255, 180, 50];   // warm amber\nvar bg     = g.text_bg || [0, 0, 0];        // black\n\n// 5×7 font — each char is 7 rows × 5 columns\n// Stored as 7 integers, each bit = pixel in that row (bit4=leftmost)\nvar FONT = {\n' ':[0,0,0,0,0,0,0],\n'A':[14,17,17,31,17,17,17],'B':[30,17,17,30,17,17,30],\n'C':[14,17,16,16,16,17,14],'D':[28,18,17,17,17,18,28],\n'E':[31,16,16,30,16,16,31],'F':[31,16,16,30,16,16,16],\n'G':[14,17,16,23,17,17,14],'H':[17,17,17,31,17,17,17],\n'I':[14,4,4,4,4,4,14],'J':[7,2,2,2,2,18,12],\n'K':[17,18,20,24,20,18,17],'L':[16,16,16,16,16,16,31],\n'M':[17,27,21,17,17,17,17],'N':[17,25,21,19,17,17,17],\n'O':[14,17,17,17,17,17,14],'P':[30,17,17,30,16,16,16],\n'Q':[14,17,17,17,21,18,13],'R':[30,17,17,30,20,18,17],\n'S':[15,16,16,14,1,1,30],'T':[31,4,4,4,4,4,4],\n'U':[17,17,17,17,17,17,14],'V':[17,17,17,17,17,10,4],\n'W':[17,17,17,21,21,27,17],'X':[17,10,4,4,4,10,17],\n'Y':[17,17,10,4,4,4,4],'Z':[31,1,2,4,8,16,31],\n'0':[14,19,21,21,21,25,14],'1':[4,12,4,4,4,4,14],\n'2':[14,17,1,2,4,8,31],'3':[31,2,4,6,1,17,14],\n'4':[2,6,10,18,31,2,2],'5':[31,16,30,1,1,17,14],\n'6':[6,8,16,30,17,17,14],'7':[31,1,2,4,8,8,8],\n'8':[14,17,17,14,17,17,14],'9':[14,17,17,15,1,2,12],\n'!':[4,4,4,4,4,0,4],'?':[14,17,1,2,4,0,4],\n'.':[0,0,0,0,0,0,4],'-':[0,0,0,31,0,0,0],\n':':[0,4,0,0,0,4,0],' ':[0,0,0,0,0,0,0]\n};\n\n// Build column bitmap from text\n// Returns array of columns, each column = array of 7 bits (top to bottom)\nfunction buildBitmap(t) {\n    var cols = [];\n    for (var ci = 0; ci < t.length; ci++) {\n        var glyph = FONT[t[ci]] || FONT[' '];\n        // 5 columns per character (bit 4 = leftmost)\n        for (var cx = 4; cx >= 0; cx--) {\n            var col = [];\n            for (var row = 0; row < 7; row++) {\n                col.push((glyph[row] >> cx) & 1);\n            }\n            cols.push(col);\n        }\n        cols.push([0,0,0,0,0,0,0]); // 1px gap\n    }\n    return cols;\n}\n\nvar bitmap     = buildBitmap(text);\nvar totalCols  = bitmap.length;\nvar offset     = global.get('scrollOffset') || 0;\nvar TEXT_Y     = 2;  // vertical offset: (12-7)/2 = 2.5, use 2 → rows 2..8\n\n// Build per-box pixel arrays\nvar boxPixels = {};  // keyed by windowId\nfor (var boxRow = 0; boxRow < BOXES_ROWS; boxRow++) {\n    for (var boxCol = 0; boxCol < BOXES_COLS; boxCol++) {\n        var windowId = boxRow * BOXES_COLS + boxCol + 1;\n        // 16-element array, all black initially\n        var pixels = [];\n        for (var i = 0; i < 16; i++) pixels.push([0,0,0]);\n        boxPixels[windowId] = pixels;\n    }\n}\n\n// Fill pixels from bitmap\nfor (var gy = 0; gy < MATRIX_H; gy++) {\n    for (var gx = 0; gx < MATRIX_W; gx++) {\n        var boxCol   = Math.floor(gx / 4);\n        var boxRow   = Math.floor(gy / 4);\n        var localCol = gx % 4;\n        var localRow = gy % 4;\n        var ledIdx   = LOCAL_TO_LED[localRow][localCol];\n        \n        if (ledIdx < 0) continue;  // no LED at this interior position\n        \n        var windowId = boxRow * BOXES_COLS + boxCol + 1;\n        \n        // Get pixel colour from bitmap\n        var bitmapCol = gx + offset;\n        var textRow   = gy - TEXT_Y;\n        var isOn = (bitmapCol >= 0 && bitmapCol < totalCols &&\n                    textRow >= 0 && textRow < 7 &&\n                    bitmap[bitmapCol][textRow] === 1);\n        \n        boxPixels[windowId][ledIdx] = isOn ? fg : bg;\n    }\n}\n\n// Advance scroll offset (wraps when text fully scrolled off left)\nvar newOffset = offset + 1;\nif (newOffset >= totalCols + MATRIX_W) newOffset = 0;\nglobal.set('scrollOffset', newOffset);\n\n// Build MQTT messages — one per box\nvar msgs = [];\nfor (var wid = 1; wid <= 18; wid++) {\n    msgs.push({\n        topic:   'hamk/window/' + wid + '/text',\n        payload: JSON.stringify({ pixels: boxPixels[wid] }),\n        qos: 0,\n        retain: false\n    });\n}\n\nreturn msgs;\n",
+        "outputs": 1,
+        "noerr": 0,
+        "x": 590,
+        "y": 420,
+        "wires": [
+            [
+                "tx0619"
+            ]
+        ]
+    },
+    {
+        "id": "tx0619",
+        "type": "mqtt out",
+        "z": "mx0301",
+        "name": "Pub 18 frames",
+        "topic": "",
+        "qos": "0",
+        "retain": false,
+        "broker": "mq0005",
+        "x": 800,
+        "y": 420,
+        "wires": []
+    },
+    {
+        "id": "f30cecd34511b00c",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "@flowfuse/node-red-dashboard": "1.30.2"
+        }
+    }
+]
